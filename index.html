@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FRIEND'S TAILOR – Wear Confidence, Tailored for You</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════ */
+:root{
+  --navy:#1B2B45; --navy-mid:#243756; --navy-light:#2e4870;
+  --gold:#B8893A; --gold-bright:#D4A44C; --gold-light:#E8C070;
+  --gold-pale:#F5E6C0; --gold-wash:#FBF3E2;
+  --bg-page:#FAF7F2; --bg-section-a:#F5F0E8; --bg-section-b:#FDFAF5;
+  --bg-card:#FFFFFF;
+  --border-soft:rgba(184,137,58,0.16); --border-mid:rgba(184,137,58,0.28);
+  --border-dark:rgba(27,43,69,0.12);
+  --text-heading:#1B2B45; --text-body:#3D4A5C; --text-muted:#7A8699;
+  --shadow-card:0 2px 20px rgba(184,137,58,0.10),0 1px 6px rgba(27,43,69,0.06);
+  --shadow-hover:0 8px 40px rgba(184,137,58,0.18),0 2px 12px rgba(27,43,69,0.10);
+  --shadow-nav:0 2px 24px rgba(27,43,69,0.10);
+  --radius-btn:40px; --radius-card:16px; --tr:0.32s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ═══════════════════════════════════════════
+   RESET & BASE — stitching pattern background
+═══════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Poppins',sans-serif;
+  color:var(--text-body);overflow-x:hidden;
+  /* Subtle stitching thread pattern on cream base */
+  background-color:var(--bg-page);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 60 Q30 30 60 60 Q90 90 120 60' stroke='%23B8893A' stroke-width='0.6' fill='none' opacity='.07'/%3E%3Cpath d='M0 20 Q30 50 60 20 Q90 -10 120 20' stroke='%23B8893A' stroke-width='0.5' fill='none' opacity='.05'/%3E%3Cpath d='M0 100 Q30 70 60 100 Q90 130 120 100' stroke='%23B8893A' stroke-width='0.5' fill='none' opacity='.05'/%3E%3C/svg%3E");
+}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+
+/* ═══════════════════════════════════════════
+   SPLASH
+═══════════════════════════════════════════ */
+#splash{
+  position:fixed;inset:0;z-index:9999;
+  background:linear-gradient(145deg,#1B2B45 0%,#243756 60%,#1a2a42 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity 0.9s ease,visibility 0.9s ease;
+}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-inner{display:flex;flex-direction:column;align-items:center;gap:14px;animation:splashReveal 0.7s ease forwards}
+@keyframes splashReveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.splash-scissors{width:60px;height:60px;animation:scissorSpin 1.1s ease forwards}
+@keyframes scissorSpin{from{transform:rotate(-80deg) scale(0.6);opacity:0}to{transform:none;opacity:1}}
+.splash-name{font-family:'Cinzel',serif;font-size:2rem;font-weight:700;color:var(--gold-bright);letter-spacing:0.12em;text-align:center}
+.splash-tag{font-family:'Poppins',sans-serif;font-size:0.78rem;color:rgba(255,255,255,0.5);letter-spacing:0.22em;text-transform:uppercase}
+.stitch-anim{width:150px;height:2px;margin-top:18px;background:repeating-linear-gradient(90deg,var(--gold-bright) 0,var(--gold-bright) 9px,transparent 9px,transparent 16px);transform:scaleX(0);transform-origin:left;animation:stitchIn 1.3s 0.4s ease forwards}
+@keyframes stitchIn{0%{transform:scaleX(0)}70%{transform:scaleX(1.04)}100%{transform:scaleX(1)}}
+
+/* ═══════════════════════════════════════════
+   TYPOGRAPHY
+═══════════════════════════════════════════ */
+.cinzel{font-family:'Cinzel',serif}
+.section-label{font-family:'Poppins',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px}
+.section-label.light{color:var(--gold-light)}
+.section-title{font-family:'Cinzel',serif;font-size:clamp(1.65rem,3.8vw,2.6rem);font-weight:700;line-height:1.14;color:var(--text-heading)}
+.section-title.light{color:#FBF8F2}
+.section-sub{font-family:'Poppins',sans-serif;font-size:0.95rem;line-height:1.75;color:var(--text-body);max-width:550px;margin-top:12px}
+.section-sub.light{color:rgba(255,255,255,0.68)}
+.gold-divider{width:52px;height:2.5px;background:linear-gradient(90deg,transparent,var(--gold-bright),transparent);border-radius:2px;margin:14px 0 0}
+
+/* ═══════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════ */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:'Poppins',sans-serif;font-size:0.86rem;font-weight:600;border-radius:var(--radius-btn);padding:12px 28px;cursor:pointer;border:none;transition:var(--tr);letter-spacing:0.03em;white-space:nowrap}
+.btn-gold{background:linear-gradient(135deg,var(--gold-bright) 0%,var(--gold) 100%);color:#fff;box-shadow:0 4px 16px rgba(184,137,58,0.35)}
+.btn-gold:hover{background:linear-gradient(135deg,var(--gold-light),var(--gold-bright));box-shadow:0 6px 28px rgba(184,137,58,0.5);transform:translateY(-2px)}
+.btn-gold:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+.btn-navy{background:var(--navy);color:var(--gold-light);box-shadow:0 4px 16px rgba(27,43,69,0.2)}
+.btn-navy:hover{background:var(--navy-mid);transform:translateY(-2px)}
+.btn-outline-gold{background:transparent;color:var(--gold);border:2px solid var(--gold-bright)}
+.btn-outline-gold:hover{background:var(--gold-wash);transform:translateY(-2px)}
+.btn-outline-navy{background:transparent;color:var(--navy);border:2px solid rgba(27,43,69,0.3)}
+.btn-outline-navy:hover{border-color:var(--navy);background:rgba(27,43,69,0.04)}
+.btn-outline-light{background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.45)}
+.btn-outline-light:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.7)}
+.btn-sm{padding:9px 20px;font-size:0.78rem}
+.btn-danger{background:transparent;color:#e53935;border:1.5px solid #e53935;font-family:'Poppins',sans-serif;font-size:0.74rem;font-weight:600;border-radius:20px;padding:4px 12px;cursor:pointer;transition:var(--tr)}
+.btn-danger:hover{background:#e53935;color:#fff}
+
+/* ═══════════════════════════════════════════
+   HEADER
+═══════════════════════════════════════════ */
+header{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(250,247,242,0.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--border-soft);box-shadow:var(--shadow-nav);transition:var(--tr)}
+.nav-inner{max-width:1320px;margin:0 auto;padding:0 36px;display:flex;align-items:center;justify-content:space-between;height:66px}
+.nav-logo{display:flex;align-items:center;gap:11px}
+.logo-wordmark{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;color:var(--navy);letter-spacing:0.07em;line-height:1.15}
+.logo-wordmark small{display:block;font-size:0.54rem;font-family:'Poppins',sans-serif;color:var(--text-muted);font-weight:500;letter-spacing:0.18em;text-transform:uppercase}
+nav{display:flex;align-items:center;gap:2px}
+.nav-link{font-family:'Poppins',sans-serif;font-size:0.82rem;font-weight:500;color:var(--text-body);padding:6px 13px;border-radius:8px;transition:var(--tr)}
+.nav-link:hover{color:var(--gold);background:var(--gold-wash)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.lang-toggle{display:flex;gap:3px;align-items:center;background:var(--bg-section-a);border:1.5px solid var(--border-soft);border-radius:24px;padding:3px 5px}
+.lang-btn{font-family:'Poppins',sans-serif;font-size:0.72rem;font-weight:600;color:var(--text-muted);padding:4px 11px;border-radius:18px;cursor:pointer;transition:var(--tr);border:none;background:transparent}
+.lang-btn.active{background:var(--navy);color:var(--gold-light);box-shadow:0 2px 8px rgba(27,43,69,0.2)}
+.lang-btn:not(.active):hover{color:var(--gold);background:var(--gold-wash)}
+/* Auth state in nav */
+#navAuthArea{display:flex;align-items:center;gap:10px}
+.nav-user-chip{display:flex;align-items:center;gap:8px;background:var(--gold-wash);border:1.5px solid var(--border-mid);border-radius:30px;padding:5px 14px 5px 5px}
+.nav-user-av{width:28px;height:28px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:0.75rem;font-weight:700;color:var(--gold-light)}
+.nav-user-name{font-family:'Poppins',sans-serif;font-size:0.78rem;font-weight:600;color:var(--navy)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.hamburger span{display:block;width:22px;height:2px;background:var(--navy);border-radius:2px;transition:var(--tr)}
+
+/* ═══════════════════════════════════════════
+   MOBILE MENU
+═══════════════════════════════════════════ */
+.mobile-menu{display:none;position:fixed;inset:0;z-index:190;background:var(--bg-page);flex-direction:column;padding:90px 32px 36px;gap:4px}
+.mobile-menu.open{display:flex}
+.mobile-nav-link{font-family:'Poppins',sans-serif;font-size:1.05rem;font-weight:500;color:var(--text-body);padding:13px 0;border-bottom:1px solid var(--border-soft);transition:var(--tr)}
+.mobile-nav-link:hover{color:var(--gold);padding-left:8px}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+#hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;background:linear-gradient(135deg,#F5F0E6 0%,#FAF7F2 45%,#F0EAD8 100%)}
+#hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 4 L52 28 L28 52 L4 28Z' stroke='%23B8893A' stroke-width='0.4' fill='none' opacity='.12'/%3E%3C/svg%3E") repeat;pointer-events:none}
+#hero::after{content:'';position:absolute;right:-100px;top:50%;transform:translateY(-50%);width:700px;height:700px;border-radius:50%;background:radial-gradient(ellipse,rgba(184,137,58,0.10) 0%,transparent 70%);pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:1320px;margin:0 auto;padding:120px 36px 90px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold-wash);border:1.5px solid var(--border-mid);border-radius:40px;padding:6px 16px;font-family:'Poppins',sans-serif;font-size:0.73rem;font-weight:600;color:var(--gold);letter-spacing:0.13em;text-transform:uppercase;margin-bottom:22px}
+.hero-title{font-family:'Cinzel',serif;font-size:clamp(2.1rem,5.2vw,3.9rem);font-weight:700;color:var(--text-heading);line-height:1.09;margin-bottom:8px}
+.hero-title .gold-word{color:var(--gold)}
+.hero-tagline{font-family:'Cinzel',serif;font-size:clamp(0.95rem,2.2vw,1.35rem);color:var(--text-muted);font-weight:400;margin-bottom:18px;letter-spacing:0.04em}
+.hero-desc{font-family:'Poppins',sans-serif;font-size:0.97rem;color:var(--text-body);line-height:1.82;max-width:460px;margin-bottom:34px}
+.hero-cta{display:flex;gap:13px;flex-wrap:wrap;margin-bottom:44px}
+.hero-stats{display:flex;gap:36px;flex-wrap:wrap;padding-top:28px;border-top:1px solid var(--border-soft)}
+.stat-num{font-family:'Cinzel',serif;font-size:2rem;font-weight:700;color:var(--navy)}
+.stat-label{font-family:'Poppins',sans-serif;font-size:0.73rem;color:var(--text-muted);font-weight:500;letter-spacing:0.05em;margin-top:1px}
+.hero-right{display:flex;align-items:center;justify-content:center;position:relative}
+.hero-illus-wrap{width:100%;max-width:490px;background:var(--bg-card);border:1.5px solid var(--border-soft);border-radius:24px;padding:28px;box-shadow:var(--shadow-hover);position:relative;overflow:hidden}
+.hero-illus-wrap::before{content:'';position:absolute;top:-50px;right:-50px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--gold-pale) 0%,transparent 70%)}
+.boutique-scene{width:100%;height:300px}
+.trust-chip{position:absolute;background:rgba(250,247,242,0.97);border:1.5px solid var(--border-mid);border-radius:12px;padding:9px 14px;display:flex;align-items:center;gap:9px;box-shadow:var(--shadow-card);backdrop-filter:blur(6px)}
+.trust-chip.c1{bottom:16px;left:-18px;animation:chipFloat 3s ease-in-out infinite}
+.trust-chip.c2{top:24px;right:-18px;animation:chipFloat 3s ease-in-out infinite 1.4s}
+@keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.chip-icon{font-size:1.1rem}
+.chip-main{font-family:'Poppins',sans-serif;font-size:0.72rem;font-weight:700;color:var(--navy)}
+.chip-sub{font-family:'Poppins',sans-serif;font-size:0.65rem;color:var(--text-muted)}
+
+/* ═══════════════════════════════════════════
+   SECTION BASE
+═══════════════════════════════════════════ */
+section{padding:80px 0}
+.container{max-width:1320px;margin:0 auto;padding:0 36px}
+.section-header{text-align:center;margin-bottom:52px}
+.section-header .section-sub{margin:12px auto 0}
+.section-header .gold-divider{margin:14px auto 0}
+
+/* ═══════════════════════════════════════════
+   TRUST STRIP
+═══════════════════════════════════════════ */
+#trust{background:var(--bg-card);padding:44px 0;border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft)}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.trust-card{display:flex;align-items:center;gap:15px;padding:20px 28px;border-right:1px solid var(--border-soft)}
+.trust-card:last-child{border-right:none}
+.t-icon{width:50px;height:50px;min-width:50px;background:var(--gold-wash);border:1.5px solid var(--border-soft);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.t-title{font-family:'Cinzel',serif;font-size:0.92rem;font-weight:600;color:var(--navy);margin-bottom:2px}
+.t-desc{font-family:'Poppins',sans-serif;font-size:0.74rem;color:var(--text-muted);line-height:1.5}
+
+/* ═══════════════════════════════════════════
+   SERVICES
+═══════════════════════════════════════════ */
+#services{background:var(--bg-section-a)}
+.services-tabs{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:38px}
+.tab-btn{font-family:'Poppins',sans-serif;font-size:0.81rem;font-weight:500;padding:8px 20px;border-radius:30px;cursor:pointer;transition:var(--tr);border:1.5px solid var(--border-dark);background:var(--bg-card);color:var(--text-body)}
+.tab-btn.active,.tab-btn:hover{background:var(--navy);color:var(--gold-light);border-color:var(--navy)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:22px}
+.service-card{background:var(--bg-card);border:1.5px solid var(--border-soft);border-radius:var(--radius-card);padding:26px 22px;transition:var(--tr);cursor:pointer;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold-bright),var(--gold-light));transform:scaleX(0);transform-origin:left;transition:var(--tr)}
+.service-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-5px);border-color:var(--border-mid)}
+.service-card:hover::before{transform:scaleX(1)}
+.svc-icon{width:50px;height:50px;background:var(--gold-wash);border:1.5px solid var(--border-soft);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:14px}
+.svc-tag{display:inline-block;font-family:'Poppins',sans-serif;font-size:0.63rem;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--gold-wash);border:1px solid var(--border-soft);color:var(--gold);letter-spacing:0.07em;text-transform:uppercase;margin-bottom:10px}
+.svc-name{font-family:'Poppins',sans-serif;font-size:0.97rem;font-weight:600;color:var(--text-heading);margin-bottom:6px}
+.svc-desc{font-family:'Poppins',sans-serif;font-size:0.78rem;color:var(--text-muted);line-height:1.65;margin-bottom:14px}
+.svc-price{font-family:'Poppins',sans-serif;font-size:0.83rem;font-weight:700;color:var(--gold)}
+
+/* ═══════════════════════════════════════════
+   HOW IT WORKS
+═══════════════════════════════════════════ */
+#how{background:var(--navy);position:relative;overflow:hidden}
+#how::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='1' fill='%23D4A44C' opacity='.09'/%3E%3C/svg%3E") repeat}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;z-index:1}
+.steps-grid::after{content:'';position:absolute;top:44px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(212,164,76,0.4) 20%,rgba(212,164,76,0.4) 80%,transparent);z-index:0}
+.step-item{text-align:center;padding:0 14px;position:relative;z-index:1}
+.step-num{width:88px;height:88px;background:linear-gradient(135deg,var(--gold-bright),#9a6e28);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-family:'Cinzel',serif;font-size:1.5rem;font-weight:700;color:#fff;box-shadow:0 4px 28px rgba(212,164,76,0.4);position:relative}
+.step-badge{position:absolute;bottom:-4px;right:-4px;width:28px;height:28px;border-radius:50%;background:var(--navy-mid);border:2px solid var(--gold-bright);display:flex;align-items:center;justify-content:center;font-size:0.85rem}
+.step-title{font-family:'Cinzel',serif;font-size:0.97rem;font-weight:600;color:var(--gold-light);margin-bottom:8px}
+.step-desc{font-family:'Poppins',sans-serif;font-size:0.79rem;color:rgba(255,255,255,0.58);line-height:1.65}
+
+/* ═══════════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════════ */
+#about{background:var(--bg-section-b)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.master-card{background:var(--bg-card);border:1.5px solid var(--border-soft);border-radius:20px;padding:36px;box-shadow:var(--shadow-card);position:relative}
+.master-card::after{content:'"';position:absolute;top:-16px;right:26px;font-family:Georgia,serif;font-size:5rem;color:var(--gold-pale);line-height:1}
+.m-avatar{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy-mid));display:flex;align-items:center;justify-content:center;font-size:1.9rem;margin-bottom:14px;border:3px solid var(--gold-bright)}
+.m-name{font-family:'Cinzel',serif;font-size:1.25rem;font-weight:700;color:var(--text-heading);margin-bottom:2px}
+.m-title{font-family:'Poppins',sans-serif;font-size:0.76rem;color:var(--gold);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px}
+.m-quote{font-family:'Poppins',sans-serif;font-size:0.88rem;color:var(--text-body);line-height:1.8;font-style:italic;margin-bottom:18px}
+.m-badges{display:flex;gap:8px;flex-wrap:wrap}
+.m-badge{font-family:'Poppins',sans-serif;font-size:0.68rem;font-weight:600;padding:4px 12px;border-radius:20px;background:var(--gold-wash);border:1px solid var(--border-mid);color:var(--gold)}
+.legacy-timeline{margin-top:28px}
+.tl-item{display:flex;gap:14px;padding-bottom:22px;padding-left:22px;border-left:2px solid var(--border-soft);margin-left:12px;position:relative}
+.tl-item::before{content:'';position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--gold-bright);box-shadow:0 0 0 3px var(--gold-pale)}
+.tl-year{font-family:'Cinzel',serif;font-size:0.82rem;font-weight:700;color:var(--gold);min-width:48px}
+.tl-text{font-family:'Poppins',sans-serif;font-size:0.83rem;color:var(--text-body);line-height:1.6}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.astat{background:var(--bg-card);border:1.5px solid var(--border-soft);border-radius:14px;padding:18px;transition:var(--tr)}
+.astat:hover{border-color:var(--border-mid);box-shadow:var(--shadow-card)}
+.astat-num{font-family:'Cinzel',serif;font-size:1.75rem;font-weight:700;color:var(--navy)}
+.astat-label{font-family:'Poppins',sans-serif;font-size:0.76rem;color:var(--text-muted);margin-top:2px}
+
+/* ═══════════════════════════════════════════
+   GALLERY
+═══════════════════════════════════════════ */
+#gallery{background:linear-gradient(170deg,var(--navy) 0%,var(--navy-mid) 100%)}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:14px}
+.g-item{border-radius:14px;overflow:hidden;border:1px solid rgba(212,164,76,0.18);cursor:pointer;position:relative;transition:var(--tr)}
+.g-item:hover{transform:scale(1.02);border-color:rgba(212,164,76,0.45)}
+.g-item.large{grid-row:span 2}
+.g-canvas{width:100%;background:linear-gradient(135deg,rgba(27,43,69,0.9),rgba(36,55,86,0.6));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.g-item:not(.large) .g-canvas{height:178px}
+.g-item.large .g-canvas{height:370px}
+.g-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(27,43,69,0.88));opacity:0;transition:var(--tr);display:flex;align-items:flex-end;padding:18px}
+.g-item:hover .g-overlay{opacity:1}
+.g-label{font-family:'Poppins',sans-serif;font-size:0.8rem;font-weight:600;color:#fff}
+
+/* ═══════════════════════════════════════════
+   OFFERS
+═══════════════════════════════════════════ */
+#offers{background:var(--bg-section-a)}
+.offers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(276px,1fr));gap:22px}
+.offer-card{border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow-card);transition:var(--tr);position:relative}
+.offer-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover)}
+.offer-top{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);padding:26px 22px 18px;position:relative;overflow:hidden}
+.offer-top::after{content:'';position:absolute;top:-40px;right:-40px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(212,164,76,0.18),transparent 70%)}
+.offer-emoji{font-size:1.9rem;margin-bottom:9px;display:block}
+.offer-title{font-family:'Cinzel',serif;font-size:1.02rem;font-weight:700;color:var(--gold-light);margin-bottom:3px}
+.offer-sub{font-family:'Poppins',sans-serif;font-size:0.76rem;color:rgba(255,255,255,0.58)}
+.offer-chip{position:absolute;top:14px;right:14px;background:var(--gold-bright);color:#fff;font-family:'Cinzel',serif;font-size:0.88rem;font-weight:700;padding:5px 11px;border-radius:8px}
+.offer-bottom{background:var(--bg-card);border:1px solid var(--border-soft);border-top:none;padding:14px 22px;display:flex;align-items:center;justify-content:space-between}
+.offer-valid{font-family:'Poppins',sans-serif;font-size:0.7rem;color:var(--text-muted)}
+
+/* ═══════════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════════ */
+#testimonials{background:var(--bg-section-b)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.testi-card{background:var(--bg-card);border:1.5px solid var(--border-soft);border-radius:var(--radius-card);padding:26px 22px;transition:var(--tr)}
+.testi-card:hover{box-shadow:var(--shadow-hover);border-color:var(--border-mid)}
+.testi-q{font-size:2rem;color:var(--gold-pale);font-family:Georgia,serif;line-height:1}
+.testi-stars{color:var(--gold-bright);font-size:0.88rem;margin:8px 0 12px}
+.testi-text{font-family:'Poppins',sans-serif;font-size:0.86rem;color:var(--text-body);line-height:1.8;margin-bottom:18px}
+.testi-author{display:flex;align-items:center;gap:11px}
+.testi-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy-mid));display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:1rem;font-weight:700;color:var(--gold-light)}
+.testi-name{font-family:'Poppins',sans-serif;font-size:0.84rem;font-weight:600;color:var(--text-heading)}
+.testi-detail{font-family:'Poppins',sans-serif;font-size:0.7rem;color:var(--text-muted)}
+
+/* ═══════════════════════════════════════════
+   BOOKING CTA
+═══════════════════════════════════════════ */
+#book-cta{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 55%,#213456 100%);position:relative;overflow:hidden}
+#book-cta::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cpath d='M0 50 Q25 20 50 50 Q75 80 100 50' stroke='%23D4A44C' stroke-width='0.5' fill='none' opacity='.1'/%3E%3C/svg%3E") repeat}
+.cta-inner{position:relative;z-index:1;max-width:700px;margin:0 auto;text-align:center}
+.cta-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+
+/* ═══════════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════════ */
+#contact{background:var(--bg-page)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.contact-blocks{display:flex;flex-direction:column;gap:14px;margin-top:28px}
+.cb{display:flex;align-items:flex-start;gap:14px;padding:18px 20px;background:var(--bg-card);border:1.5px solid var(--border-soft);border-radius:13px;transition:var(--tr)}
+.cb:hover{border-color:var(--border-mid);box-shadow:var(--shadow-card)}
+.cb-icon{width:42px;height:42px;min-width:42px;background:var(--navy);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.cb-label{font-family:'Poppins',sans-serif;font-size:0.68rem;font-weight:700;color:var(--gold);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:3px}
+.cb-value{font-family:'Poppins',sans-serif;font-size:0.86rem;color:var(--text-heading);font-weight:500}
+.contact-actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.map-ph{background:var(--bg-card);border:2px dashed var(--border-mid);border-radius:16px;height:310px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.map-ph p{font-family:'Poppins',sans-serif;font-size:0.82rem;color:var(--text-muted)}
+
+/* ═══════════════════════════════════════════
+   FAQ
+═══════════════════════════════════════════ */
+#faq{background:var(--bg-section-a)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.faq-item{background:var(--bg-card);border:1.5px solid var(--border-soft);border-radius:13px;padding:22px;cursor:pointer;transition:var(--tr)}
+.faq-item:hover,.faq-item.open{border-color:var(--border-mid)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.faq-question{font-family:'Poppins',sans-serif;font-size:0.88rem;font-weight:600;color:var(--text-heading)}
+.faq-tog{width:28px;height:28px;min-width:28px;border-radius:50%;background:var(--navy);color:var(--gold-light);display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:var(--tr)}
+.faq-item.open .faq-tog{transform:rotate(45deg);background:var(--gold-bright);color:#fff}
+.faq-answer{font-family:'Poppins',sans-serif;font-size:0.80rem;color:var(--text-body);line-height:1.72;margin-top:11px;display:none}
+.faq-item.open .faq-answer{display:block}
+
+/* ═══════════════════════════════════════════
+   ADMIN DASHBOARD (hidden by default)
+═══════════════════════════════════════════ */
+#adminPanel{display:none;background:linear-gradient(175deg,var(--navy) 0%,#101e30 100%);padding:80px 0}
+#adminPanel.visible{display:block}
+.dash-wrap{background:rgba(255,255,255,0.035);border:1px solid rgba(212,164,76,0.18);border-radius:20px;overflow:hidden}
+.dash-topbar{background:rgba(0,0,0,0.28);padding:14px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(212,164,76,0.12)}
+.dash-ttl{font-family:'Cinzel',serif;font-size:0.95rem;font-weight:600;color:var(--gold-bright)}
+.dash-body{display:flex}
+.dash-side{width:195px;min-width:195px;background:rgba(0,0,0,0.2);border-right:1px solid rgba(212,164,76,0.08);padding:18px 0}
+.d-nav{display:flex;align-items:center;gap:9px;padding:10px 18px;font-family:'Poppins',sans-serif;font-size:0.77rem;color:rgba(255,255,255,0.5);cursor:pointer;transition:var(--tr)}
+.d-nav:hover,.d-nav.active{color:var(--gold-light);background:rgba(212,164,76,0.08)}
+.d-nav.active{border-right:2px solid var(--gold-bright)}
+.dash-main{flex:1;padding:22px;overflow-y:auto;max-height:600px}
+/* Admin panels */
+.admin-panel{display:none}
+.admin-panel.active{display:block}
+.d-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.d-stat{background:rgba(255,255,255,0.04);border:1px solid rgba(212,164,76,0.14);border-radius:12px;padding:16px}
+.d-val{font-family:'Cinzel',serif;font-size:1.7rem;font-weight:700;color:var(--gold-bright)}
+.d-lbl{font-family:'Poppins',sans-serif;font-size:0.69rem;color:rgba(255,255,255,0.42);margin-top:2px}
+.d-table{background:rgba(255,255,255,0.03);border:1px solid rgba(212,164,76,0.1);border-radius:12px;overflow:hidden}
+.d-thead,.d-trow{display:grid;grid-template-columns:0.7fr 1.2fr 1.4fr 0.8fr 1fr;padding:11px 15px}
+.d-thead{background:rgba(212,164,76,0.07);border-bottom:1px solid rgba(212,164,76,0.1)}
+.d-thead span{font-family:'Poppins',sans-serif;font-size:0.66rem;font-weight:700;color:var(--gold-bright);letter-spacing:0.1em;text-transform:uppercase}
+.d-trow{border-bottom:1px solid rgba(255,255,255,0.04);align-items:center}
+.d-trow:hover{background:rgba(255,255,255,0.02)}
+.d-trow span{font-family:'Poppins',sans-serif;font-size:0.77rem;color:rgba(255,255,255,0.6)}
+.d-trow span.oid{color:var(--gold-light)}
+.sbadge{display:inline-block;font-family:'Poppins',sans-serif;font-size:0.63rem;font-weight:700;padding:3px 9px;border-radius:10px}
+.s-pend{background:rgba(255,193,7,0.15);color:#ffc107}
+.s-conf{background:rgba(76,175,80,0.15);color:#4caf50}
+.s-urg{background:rgba(244,67,54,0.15);color:#f44336}
+.s-done{background:rgba(100,181,246,0.15);color:#90caf9}
+/* Admin forms */
+.admin-form-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:flex-end}
+.admin-form-row input,.admin-form-row select,.admin-form-row textarea{flex:1;min-width:140px;font-family:'Poppins',sans-serif;font-size:0.82rem;background:rgba(255,255,255,0.07);border:1px solid rgba(212,164,76,0.25);border-radius:8px;padding:9px 12px;color:rgba(255,255,255,0.85);outline:none}
+.admin-form-row input::placeholder{color:rgba(255,255,255,0.3)}
+.admin-form-row input:focus,.admin-form-row select:focus,.admin-form-row textarea:focus{border-color:var(--gold-bright)}
+.admin-form-row select option{background:#1B2B45;color:#fff}
+.admin-section-title{font-family:'Cinzel',serif;font-size:0.9rem;font-weight:600;color:var(--gold-bright);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid rgba(212,164,76,0.15)}
+.admin-list-item{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.04);border:1px solid rgba(212,164,76,0.1);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+.admin-list-item-info{font-family:'Poppins',sans-serif;font-size:0.80rem;color:rgba(255,255,255,0.7)}
+.admin-list-item-sub{font-family:'Poppins',sans-serif;font-size:0.68rem;color:rgba(255,255,255,0.4);margin-top:2px}
+.admin-add-btn{display:inline-flex;align-items:center;gap:6px;background:var(--gold-bright);color:var(--navy);font-family:'Poppins',sans-serif;font-size:0.78rem;font-weight:700;padding:8px 18px;border-radius:20px;cursor:pointer;border:none;transition:var(--tr)}
+.admin-add-btn:hover{background:var(--gold-light)}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer{background:var(--navy);border-top:1px solid rgba(212,164,76,0.18);padding:52px 0 0}
+.footer-grid{max-width:1320px;margin:0 auto;padding:0 36px;display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:44px;margin-bottom:36px}
+.ft-brand .flogo{font-family:'Cinzel',serif;font-size:1.25rem;font-weight:700;color:var(--gold-bright);letter-spacing:0.07em;margin-bottom:10px;display:block}
+.ft-brand .flogo small{display:block;font-family:'Poppins',sans-serif;font-size:0.55rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.38);font-weight:400}
+.ft-about{font-family:'Poppins',sans-serif;font-size:0.80rem;color:rgba(255,255,255,0.48);line-height:1.8;max-width:280px;margin-bottom:18px}
+.ft-title{font-family:'Cinzel',serif;font-size:0.82rem;font-weight:600;color:var(--gold-bright);letter-spacing:0.1em;margin-bottom:14px}
+.ft-links{display:flex;flex-direction:column;gap:8px}
+.ft-link{font-family:'Poppins',sans-serif;font-size:0.80rem;color:rgba(255,255,255,0.48);transition:var(--tr)}
+.ft-link:hover{color:var(--gold-light);padding-left:5px}
+.ft-ci{display:flex;align-items:flex-start;gap:8px;margin-bottom:9px}
+.ft-ci span:first-child{font-size:0.85rem;margin-top:1px}
+.ft-ci span:last-child{font-family:'Poppins',sans-serif;font-size:0.78rem;color:rgba(255,255,255,0.48);line-height:1.5}
+.ft-wa{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;font-family:'Poppins',sans-serif;font-size:0.78rem;font-weight:600;padding:9px 18px;border-radius:30px;margin-top:12px;transition:var(--tr)}
+.ft-wa:hover{background:#1ebe5d;transform:translateY(-2px)}
+.footer-bar{border-top:1px solid rgba(255,255,255,0.07);padding:18px 36px;max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.footer-bar p{font-family:'Poppins',sans-serif;font-size:0.73rem;color:rgba(255,255,255,0.3)}
+.footer-bar p span{color:var(--gold-bright)}
+
+/* ═══════════════════════════════════════════
+   FLOATING BOOK BUTTON
+═══════════════════════════════════════════ */
+.float-book{position:fixed;bottom:26px;right:26px;z-index:150;background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#fff;font-family:'Poppins',sans-serif;font-size:0.81rem;font-weight:700;padding:13px 22px;border-radius:40px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 28px rgba(184,137,58,0.5);cursor:pointer;border:none;transition:var(--tr);animation:pulseGold 2.5s ease-in-out infinite}
+.float-book:hover{transform:scale(1.06) translateY(-2px)}
+@keyframes pulseGold{0%,100%{box-shadow:0 6px 28px rgba(184,137,58,0.4)}50%{box-shadow:0 6px 42px rgba(184,137,58,0.72)}}
+
+/* ═══════════════════════════════════════════
+   MODALS
+═══════════════════════════════════════════ */
+.modal-ov{
+  position:fixed;inset:0;z-index:300;
+  background:rgba(27,43,69,0.72);backdrop-filter:blur(7px);
+  display:none; /* hidden by default */
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal-ov.open{display:flex}
+.modal-box{background:var(--bg-card);border-radius:22px;width:100%;max-width:540px;max-height:92vh;overflow-y:auto;padding:38px 36px;position:relative;border:1.5px solid var(--border-soft);box-shadow:0 20px 60px rgba(27,43,69,0.25);animation:modalIn 0.28s ease forwards}
+.modal-box.sm{max-width:460px}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(0.98)}to{opacity:1;transform:none}}
+.modal-x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:var(--bg-section-a);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--text-muted);transition:var(--tr);z-index:1}
+.modal-x:hover{background:var(--navy);color:var(--gold-light)}
+.modal-title{font-family:'Cinzel',serif;font-size:1.45rem;font-weight:700;color:var(--text-heading)}
+.modal-sub{font-family:'Poppins',sans-serif;font-size:0.8rem;color:var(--text-muted);margin:4px 0 22px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.form-group{margin-bottom:14px}
+.form-label{font-family:'Poppins',sans-serif;font-size:0.76rem;font-weight:600;color:var(--text-heading);display:block;margin-bottom:5px}
+.form-input,.form-sel,.form-ta{width:100%;font-family:'Poppins',sans-serif;font-size:0.86rem;color:var(--text-heading);background:var(--bg-section-a);border:1.5px solid var(--border-dark);border-radius:10px;padding:10px 13px;transition:var(--tr);outline:none}
+.form-input:focus,.form-sel:focus,.form-ta:focus{border-color:var(--gold-bright);box-shadow:0 0 0 3px rgba(184,137,58,0.12);background:var(--bg-card)}
+.form-input.error,.form-sel.error{border-color:#e53935}
+.form-ta{resize:vertical;min-height:78px}
+.form-sel{appearance:none;cursor:pointer}
+.upzone{border:2px dashed var(--border-mid);border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:var(--tr);background:var(--bg-section-a)}
+.upzone:hover{border-color:var(--gold-bright);background:var(--gold-wash)}
+.upzone .uicon{font-size:1.7rem;margin-bottom:5px}
+.upzone p{font-family:'Poppins',sans-serif;font-size:0.76rem;color:var(--text-muted)}
+.mnote{background:var(--gold-wash);border:1px solid var(--border-mid);border-radius:10px;padding:11px 15px;margin-bottom:18px;font-family:'Poppins',sans-serif;font-size:0.75rem;color:var(--text-body)}
+.mnote strong{color:var(--gold)}
+/* Checkbox row */
+.check-row{display:flex;align-items:flex-start;gap:10px;margin:14px 0 18px;padding:12px;background:var(--bg-section-a);border-radius:10px}
+.check-row input[type=checkbox]{width:17px;height:17px;cursor:pointer;accent-color:var(--gold-bright);margin-top:1px;flex-shrink:0}
+.check-row label{font-family:'Poppins',sans-serif;font-size:0.78rem;color:var(--text-body);cursor:pointer;line-height:1.5}
+/* Error / success messages */
+.field-err{font-family:'Poppins',sans-serif;font-size:0.7rem;color:#e53935;margin-top:3px;display:none}
+.field-err.show{display:block}
+.success-banner{background:linear-gradient(135deg,#2e7d32,#43a047);color:#fff;border-radius:14px;padding:22px 24px;text-align:center;display:none}
+.success-banner.show{display:block}
+.success-banner .sb-icon{font-size:2.5rem;margin-bottom:8px}
+.success-banner .sb-title{font-family:'Cinzel',serif;font-size:1.2rem;font-weight:700;margin-bottom:4px}
+.success-banner .sb-sub{font-family:'Poppins',sans-serif;font-size:0.82rem;opacity:0.85}
+/* Login tabs */
+.ltabs{display:flex;background:var(--bg-section-a);border-radius:11px;padding:3px;margin-bottom:22px}
+.ltab{flex:1;text-align:center;padding:9px;font-family:'Poppins',sans-serif;font-size:0.83rem;font-weight:600;border-radius:9px;cursor:pointer;transition:var(--tr);color:var(--text-muted);border:none;background:transparent}
+.ltab.active{background:var(--navy);color:var(--gold-light)}
+.soc-btns{display:flex;gap:9px;margin-bottom:14px}
+.soc-btn{flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--border-dark);background:var(--bg-card);cursor:pointer;font-family:'Poppins',sans-serif;font-size:0.79rem;font-weight:500;display:flex;align-items:center;justify-content:center;gap:7px;transition:var(--tr);color:var(--text-body)}
+.soc-btn:hover{border-color:var(--gold-bright);color:var(--navy)}
+.divdr{display:flex;align-items:center;gap:12px;margin:14px 0}
+.divdr::before,.divdr::after{content:'';flex:1;height:1px;background:var(--border-soft)}
+.divdr span{font-family:'Poppins',sans-serif;font-size:0.73rem;color:var(--text-muted)}
+.guest-btn{width:100%;padding:10px;margin-top:7px;border:1.5px dashed var(--border-dark);border-radius:10px;background:transparent;cursor:pointer;transition:var(--tr);font-family:'Poppins',sans-serif;font-size:0.80rem;color:var(--text-muted)}
+.guest-btn:hover{border-color:var(--gold-bright);color:var(--navy);background:var(--gold-wash)}
+/* Signup form toggle */
+.auth-toggle{font-family:'Poppins',sans-serif;font-size:0.78rem;color:var(--text-muted);text-align:center;margin-top:12px}
+.auth-toggle a{color:var(--gold);font-weight:600;cursor:pointer}
+
+/* ═══════════════════════════════════════════
+   SCROLL FADE-IN
+═══════════════════════════════════════════ */
+.fi{opacity:0;transform:translateY(26px);transition:opacity 0.6s ease,transform 0.6s ease}
+.fi.vis{opacity:1;transform:none}
+
+/* ═══════════════════════════════════════════
+   TOAST NOTIFICATION
+═══════════════════════════════════════════ */
+#toast{
+  position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--navy);color:var(--gold-light);
+  font-family:'Poppins',sans-serif;font-size:0.82rem;font-weight:600;
+  padding:12px 24px;border-radius:30px;
+  box-shadow:0 6px 24px rgba(27,43,69,0.3);
+  z-index:400;opacity:0;transition:opacity 0.3s,transform 0.3s;
+  pointer-events:none;border:1px solid rgba(212,164,76,0.3);
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width:1024px){
+  .hero-content{grid-template-columns:1fr;gap:40px;padding-top:100px}
+  .hero-right{display:none}
+  .about-grid{grid-template-columns:1fr;gap:36px}
+  .steps-grid{grid-template-columns:repeat(2,1fr);gap:30px}
+  .steps-grid::after{display:none}
+  .testi-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .d-stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  nav,.nav-actions .btn-navy,.nav-actions .btn-gold{display:none}
+  .hamburger{display:flex}
+  .trust-grid{grid-template-columns:1fr 1fr}
+  .trust-card{border-right:none;border-bottom:1px solid var(--border-soft)}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .faq-grid{grid-template-columns:1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .g-item.large{grid-row:auto}
+  .g-item.large .g-canvas{height:178px}
+  .footer-grid{grid-template-columns:1fr}
+  .dash-body{flex-direction:column}
+  .dash-side{width:100%;display:flex;flex-wrap:wrap;gap:4px;padding:10px;border-right:none;border-bottom:1px solid rgba(212,164,76,0.08)}
+  .d-nav{padding:7px 11px;flex:1;min-width:70px;justify-content:center;font-size:0.7rem}
+  .d-nav.active{border-right:none;border-bottom:2px solid var(--gold-bright)}
+  .d-stats{grid-template-columns:1fr 1fr}
+  .d-thead,.d-trow{grid-template-columns:1fr 1fr 1fr}
+  .d-thead span:nth-child(4),.d-thead span:nth-child(5),
+  .d-trow span:nth-child(4),.d-trow span:nth-child(5){display:none}
+  .form-row{grid-template-columns:1fr}
+  .nav-actions .lang-toggle{display:flex}
+}
+@media(max-width:480px){
+  .services-grid{grid-template-columns:1fr}
+  .offers-grid{grid-template-columns:1fr}
+  .trust-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr}
+  .steps-grid{grid-template-columns:1fr;gap:22px}
+  .nav-inner{padding:0 18px}
+  .container{padding:0 18px}
+  .modal-box{padding:24px 18px}
+  .admin-form-row{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════ SPLASH ════════════════ -->
+<div id="splash">
+  <div class="splash-inner">
+    <svg class="splash-scissors" width="60" height="60" viewBox="0 0 64 64" fill="none">
+      <circle cx="16" cy="16" r="8" stroke="#D4A44C" stroke-width="2.5"/>
+      <circle cx="16" cy="48" r="8" stroke="#D4A44C" stroke-width="2.5"/>
+      <circle cx="16" cy="16" r="3" fill="#D4A44C"/>
+      <circle cx="16" cy="48" r="3" fill="#D4A44C"/>
+      <line x1="22" y1="20" x2="57" y2="44" stroke="#D4A44C" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="22" y1="44" x2="57" y2="20" stroke="#D4A44C" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <div class="splash-name" data-en="FRIEND'S TAILOR" data-ta="நண்பன் தையல்">FRIEND'S TAILOR</div>
+    <div class="splash-tag" data-en="Wear Confidence, Tailored for You" data-ta="நம்பிக்கையை அணியுங்கள், உங்களுக்காக தையல்">Wear Confidence, Tailored for You</div>
+    <div class="stitch-anim"></div>
+  </div>
+</div>
+
+<!-- ════════════════ HEADER ════════════════ -->
+<header>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+        <circle cx="8" cy="8" r="4.5" stroke="#B8893A" stroke-width="1.8"/>
+        <circle cx="8" cy="24" r="4.5" stroke="#B8893A" stroke-width="1.8"/>
+        <circle cx="8" cy="8" r="1.5" fill="#B8893A"/>
+        <circle cx="8" cy="24" r="1.5" fill="#B8893A"/>
+        <line x1="12" y1="10" x2="30" y2="21" stroke="#B8893A" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="12" y1="22" x2="30" y2="11" stroke="#B8893A" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <div class="logo-wordmark">
+        FRIEND'S TAILOR
+        <small data-en="Ambur · Est. 2006" data-ta="அம்பூர் · ஸ்தா. 2006">Ambur · Est. 2006</small>
+      </div>
+    </a>
+    <nav>
+      <a href="#services" class="nav-link" data-en="Services" data-ta="சேவைகள்">Services</a>
+      <a href="#about" class="nav-link" data-en="About" data-ta="எங்களை பற்றி">About</a>
+      <a href="#gallery" class="nav-link" data-en="Gallery" data-ta="கேலரி">Gallery</a>
+      <a href="#offers" class="nav-link" data-en="Offers" data-ta="சலுகைகள்">Offers</a>
+      <a href="#contact" class="nav-link" data-en="Contact" data-ta="தொடர்பு">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btnEN" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btnTA" onclick="setLang('ta')">தமிழ்</button>
+      </div>
+      <!-- Auth area — swaps based on login state -->
+      <div id="navAuthArea">
+        <!-- Injected by JS -->
+      </div>
+      <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" class="mobile-nav-link" onclick="toggleMenu()" data-en="Services" data-ta="சேவைகள்">Services</a>
+  <a href="#about" class="mobile-nav-link" onclick="toggleMenu()" data-en="About Us" data-ta="எங்களை பற்றி">About Us</a>
+  <a href="#gallery" class="mobile-nav-link" onclick="toggleMenu()" data-en="Gallery" data-ta="கேலரி">Gallery</a>
+  <a href="#offers" class="mobile-nav-link" onclick="toggleMenu()" data-en="Offers" data-ta="சலுகைகள்">Offers</a>
+  <a href="#contact" class="mobile-nav-link" onclick="toggleMenu()" data-en="Contact" data-ta="தொடர்பு">Contact</a>
+  <div style="padding-top:14px;display:flex;flex-direction:column;gap:10px">
+    <button class="btn btn-outline-navy" onclick="openModal('login');toggleMenu()" data-en="Login / Sign Up" data-ta="உள்நுழைய / பதிவு">Login / Sign Up</button>
+    <button class="btn btn-gold" onclick="openModal('booking');toggleMenu()" data-en="Book Now ✂" data-ta="இப்போது முன்பதிவு ✂">Book Now ✂</button>
+  </div>
+  <div style="margin-top:auto;padding-top:20px;display:flex;gap:8px">
+    <button style="background:var(--navy);color:var(--gold-light);border-radius:20px;padding:6px 16px;font-family:Poppins,sans-serif;font-size:0.78rem;font-weight:600;border:none;cursor:pointer" onclick="setLang('en')">EN</button>
+    <button style="background:var(--bg-section-a);color:var(--text-muted);border-radius:20px;padding:6px 16px;font-family:Poppins,sans-serif;font-size:0.78rem;font-weight:600;border:none;cursor:pointer" onclick="setLang('ta')">தமிழ்</button>
+  </div>
+</div>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section id="hero">
+  <div class="hero-content">
+    <div>
+      <div class="hero-badge" data-en="✂ 30+ Years of Master Craftsmanship" data-ta="✂ 30+ ஆண்டுகளின் மாஸ்டர் கைவினை">✂ 30+ Years of Master Craftsmanship</div>
+      <h1 class="hero-title">
+        <span class="gold-word" data-en="Tailored" data-ta="தையல்">Tailored</span><br/>
+        <span data-en="for Every Thread" data-ta="ஒவ்வொரு நூலுக்கும்">for Every Thread</span><br/>
+        <span data-en="of Your Story" data-ta="உங்கள் கதையின்">of Your Story</span>
+      </h1>
+      <p class="hero-tagline" data-en="Wear Confidence, Tailored for You" data-ta="நம்பிக்கையை அணியுங்கள், உங்களுக்காக தையல்">Wear Confidence, Tailored for You</p>
+      <p class="hero-desc" data-en="Welcome to FRIEND'S TAILOR, where 30+ years of craftsmanship meets perfect fitting and timeless style. Serving men, women &amp; kids in Ambur with pride." data-ta="FRIEND'S TAILOR-க்கு வரவேற்கிறோம் — 30+ ஆண்டுகால கைவினைத்திறன், சரியான அளவு மற்றும் நிலையான நடை.">Welcome to FRIEND'S TAILOR, where 30+ years of craftsmanship meets perfect fitting and timeless style. Serving men, women &amp; kids in Ambur with pride.</p>
+      <div class="hero-cta">
+        <button class="btn btn-gold" onclick="openModal('booking')" data-en="✂ Book Appointment" data-ta="✂ முன்பதிவு செய்யுங்கள்">✂ Book Appointment</button>
+        <a href="#services" class="btn btn-outline-navy" data-en="Explore Services" data-ta="சேவைகளை காண்க">Explore Services</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">30+</div><div class="stat-label" data-en="Years of Legacy" data-ta="ஆண்டுகால பாரம்பரியம்">Years of Legacy</div></div>
+        <div><div class="stat-num">5K+</div><div class="stat-label" data-en="Happy Customers" data-ta="மகிழ்ச்சியான வாடிக்கையாளர்கள்">Happy Customers</div></div>
+        <div><div class="stat-num">15+</div><div class="stat-label" data-en="Services Offered" data-ta="வழங்கப்படும் சேவைகள்">Services Offered</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-illus-wrap">
+        <svg class="boutique-scene" viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="300" fill="#F5F0E6" rx="12"/>
+          <line x1="0" y1="55" x2="420" y2="55" stroke="#E8DDC8" stroke-width="1"/>
+          <line x1="0" y1="265" x2="420" y2="265" stroke="#E0D6C0" stroke-width="1.5"/>
+          <rect x="30" y="18" width="75" height="95" rx="5" fill="#E8DDCC" stroke="#D4C8A8" stroke-width="1.5"/>
+          <rect x="36" y="23" width="63" height="85" rx="3" fill="#DDEAF5" opacity=".6"/>
+          <line x1="67" y1="23" x2="67" y2="108" stroke="#C8B888" stroke-width="1"/>
+          <line x1="36" y1="65" x2="99" y2="65" stroke="#C8B888" stroke-width="1"/>
+          <ellipse cx="160" cy="284" rx="36" ry="7" fill="#D4C8A0"/>
+          <rect x="153" y="212" width="14" height="72" rx="7" fill="#C8B888"/>
+          <ellipse cx="160" cy="212" rx="28" ry="5" fill="#C8B888"/>
+          <ellipse cx="160" cy="130" rx="27" ry="36" fill="#D4C4A0"/>
+          <rect x="135" y="148" width="50" height="64" rx="10" fill="#D4C4A0"/>
+          <path d="M135 150 Q112 175 122 225 Q150 238 178 225 Q188 178 185 150Z" fill="#B8893A" opacity=".65"/>
+          <path d="M135 150 Q158 140 185 150 Q187 175 168 195 Q155 204 142 195 Q131 178Z" fill="#D4A44C" opacity=".45"/>
+          <rect x="258" y="195" width="135" height="75" rx="10" fill="#2A3A52"/>
+          <rect x="270" y="203" width="110" height="55" rx="8" fill="#344866"/>
+          <rect x="296" y="222" width="52" height="26" rx="5" fill="#1B2B45"/>
+          <circle cx="362" cy="233" r="8" fill="#3A5A80"/>
+          <circle cx="362" cy="233" r="4" fill="#D4A44C"/>
+          <line x1="338" y1="240" x2="338" y2="265" stroke="#D4A44C" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="338" cy="240" rx="3" ry="5" fill="#D4A44C"/>
+          <ellipse cx="287" cy="203" rx="11" ry="16" fill="#B8893A" opacity=".85"/>
+          <ellipse cx="287" cy="203" rx="6" ry="10" fill="#E8C070"/>
+          <g transform="translate(268,162) rotate(-25)">
+            <circle cx="-6" cy="-4" r="5" stroke="#B8893A" stroke-width="1.5" fill="none"/>
+            <circle cx="-6" cy="4" r="5" stroke="#B8893A" stroke-width="1.5" fill="none"/>
+            <line x1="-1.5" y1="-2" x2="20" y2="8" stroke="#B8893A" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="-1.5" y1="2" x2="20" y2="-8" stroke="#B8893A" stroke-width="1.5" stroke-linecap="round"/>
+          </g>
+          <line x1="340" y1="18" x2="340" y2="120" stroke="#8A7A5A" stroke-width="3" stroke-linecap="round"/>
+          <line x1="315" y1="18" x2="365" y2="18" stroke="#8A7A5A" stroke-width="3" stroke-linecap="round"/>
+          <line x1="322" y1="18" x2="322" y2="32" stroke="#B8893A" stroke-width="1.5"/>
+          <path d="M312 32 Q322 26 332 32" stroke="#B8893A" stroke-width="1.5" fill="none"/>
+          <rect x="309" y="32" width="26" height="44" rx="5" fill="#3A4A7A" opacity=".8"/>
+          <line x1="348" y1="18" x2="348" y2="32" stroke="#B8893A" stroke-width="1.5"/>
+          <path d="M338 32 Q348 26 358 32" stroke="#B8893A" stroke-width="1.5" fill="none"/>
+          <rect x="335" y="32" width="26" height="44" rx="5" fill="#7A3A5A" opacity=".7"/>
+          <rect x="1.5" y="1.5" width="417" height="297" rx="11" stroke="#D4A44C" stroke-width="1" fill="none" opacity=".3"/>
+        </svg>
+        <div class="trust-chip c1"><span class="chip-icon">📍</span><div><div class="chip-main" data-en="Ambur" data-ta="அம்பூர்">Ambur</div><div class="chip-sub" data-en="Somalapuram Road" data-ta="சோமலாபுரம் சாலை">Somalapuram Road</div></div></div>
+        <div class="trust-chip c2"><span class="chip-icon">⏰</span><div><div class="chip-main" data-en="Open 9AM – 10PM" data-ta="காலை 9 – இரவு 10">Open 9AM – 10PM</div><div class="chip-sub" data-en="All Days" data-ta="அனைத்து நாட்களும்">All Days</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ TRUST STRIP ════════════════ -->
+<section id="trust">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-card fi"><div class="t-icon">🏆</div><div><div class="t-title" data-en="30+ Years" data-ta="30+ ஆண்டுகள்">30+ Years</div><div class="t-desc" data-en="Three decades of master craftsmanship" data-ta="மூன்று தசாப்தங்களின் கைவினை">Three decades of master craftsmanship</div></div></div>
+      <div class="trust-card fi"><div class="t-icon">✂️</div><div><div class="t-title" data-en="Expert Tailoring" data-ta="நிபுணர் தையல்">Expert Tailoring</div><div class="t-desc" data-en="Precision cuts &amp; premium finish" data-ta="துல்லியமான வெட்டு மற்றும் சிறந்த அமைப்பு">Precision cuts &amp; premium finish</div></div></div>
+      <div class="trust-card fi"><div class="t-icon">🗓️</div><div><div class="t-title" data-en="On-Time Delivery" data-ta="சரியான நேரத்தில் டெலிவரி">On-Time Delivery</div><div class="t-desc" data-en="Your order, delivered on your date" data-ta="உங்கள் தேதியில் ஆர்டர் டெலிவரி">Your order, delivered on your date</div></div></div>
+      <div class="trust-card fi"><div class="t-icon">💎</div><div><div class="t-title" data-en="Premium Finishing" data-ta="சிறந்த முடிவு">Premium Finishing</div><div class="t-desc" data-en="Fine lining, clean edges, boutique quality" data-ta="நேர்த்தியான லைனிங், சுத்தமான விளிம்புகள்">Fine lining, clean edges, boutique quality</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ SERVICES ════════════════ -->
+<section id="services">
+  <div class="container">
+    <div class="section-header fi">
+      <span class="section-label" data-en="What We Do" data-ta="நாங்கள் செய்வது">What We Do</span>
+      <h2 class="section-title" data-en="Our Tailoring Services" data-ta="எங்கள் தையல் சேவைகள்">Our Tailoring Services</h2>
+      <div class="gold-divider"></div>
+      <p class="section-sub" data-en="From everyday wear to wedding masterpieces — crafted with care for men, women, and kids." data-ta="அன்றாட ஆடைகளில் இருந்து திருமண படைப்புகள் வரை.">From everyday wear to wedding masterpieces — crafted with care for men, women, and kids.</p>
+    </div>
+    <div class="services-tabs">
+      <button class="tab-btn active" onclick="filterSvc('all',this)" data-en="All Services" data-ta="அனைத்து சேவைகள்">All Services</button>
+      <button class="tab-btn" onclick="filterSvc('men',this)" data-en="👔 Men" data-ta="👔 ஆண்கள்">👔 Men</button>
+      <button class="tab-btn" onclick="filterSvc('women',this)" data-en="👗 Women" data-ta="👗 பெண்கள்">👗 Women</button>
+      <button class="tab-btn" onclick="filterSvc('kids',this)" data-en="🧒 Kids" data-ta="🧒 குழந்தைகள்">🧒 Kids</button>
+      <button class="tab-btn" onclick="filterSvc('urgent',this)" data-en="⚡ Urgent" data-ta="⚡ அவசரம்">⚡ Urgent</button>
+      <button class="tab-btn" onclick="filterSvc('bulk',this)" data-en="📦 Bulk Orders" data-ta="📦 மொத்த ஆர்டர்">📦 Bulk Orders</button>
+      <button class="tab-btn" onclick="filterSvc('alteration',this)" data-en="🪡 Alterations" data-ta="🪡 திருத்தங்கள்">🪡 Alterations</button>
+    </div>
+    <div class="services-grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<!-- ════════════════ HOW IT WORKS ════════════════ -->
+<section id="how">
+  <div class="container">
+    <div class="section-header fi">
+      <span class="section-label light" data-en="Simple Process" data-ta="எளிய செயல்முறை">Simple Process</span>
+      <h2 class="section-title light" data-en="How It Works" data-ta="எவ்வாறு செயல்படுகிறது">How It Works</h2>
+      <div class="gold-divider"></div>
+      <p class="section-sub light" data-en="Four easy steps to your perfectly tailored garment." data-ta="உங்கள் சரியான தையல் உடைக்கு நான்கு எளிய படிகள்.">Four easy steps to your perfectly tailored garment.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-item fi"><div class="step-num">01<span class="step-badge">📱</span></div><div class="step-title" data-en="Book Appointment" data-ta="முன்பதிவு செய்யுங்கள்">Book Appointment</div><div class="step-desc" data-en="Choose your service and preferred date online or walk in anytime." data-ta="ஆன்லைனில் சேவையையும் தேதியையும் தேர்வு செய்யுங்கள்.">Choose your service and preferred date online or walk in anytime.</div></div>
+      <div class="step-item fi"><div class="step-num">02<span class="step-badge">📏</span></div><div class="step-title" data-en="Share Measurements" data-ta="அளவுகளை பகிருங்கள்">Share Measurements</div><div class="step-desc" data-en="Enter measurements online or visit for a precise session at the shop." data-ta="அளவுகளை ஆன்லைனில் உள்ளிடுங்கள் அல்லது கடையில் வாருங்கள்.">Enter measurements online or visit for a precise session at the shop.</div></div>
+      <div class="step-item fi"><div class="step-num">03<span class="step-badge">✂️</span></div><div class="step-title" data-en="Expert Stitching" data-ta="நிபுணர் தையல்">Expert Stitching</div><div class="step-desc" data-en="Master Tailor ANBU crafts your garment with precision and boutique-quality finishing." data-ta="மாஸ்டர் தையல்காரர் ANBU துல்லியத்துடன் உங்கள் உடையை தயாரிக்கிறார்.">Master Tailor ANBU crafts your garment with precision and boutique-quality finishing.</div></div>
+      <div class="step-item fi"><div class="step-num">04<span class="step-badge">🎁</span></div><div class="step-title" data-en="Receive &amp; Delight" data-ta="பெறுங்கள் &amp; மகிழுங்கள்">Receive &amp; Delight</div><div class="step-desc" data-en="Pick up or get delivery within Ambur. Satisfaction guaranteed every time." data-ta="அம்பூரில் எடுத்துச் செல்லுங்கள் அல்லது டெலிவரி பெறுங்கள்.">Pick up or get delivery within Ambur. Satisfaction guaranteed every time.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ ABOUT ════════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="fi">
+        <div class="master-card">
+          <div class="m-avatar">👨‍🎨</div>
+          <div class="m-name" data-en="Master Tailor ANBU" data-ta="மாஸ்டர் தையல்காரர் ANBU">Master Tailor ANBU</div>
+          <div class="m-title" data-en="✂ Founder &amp; Head Craftsman · Friend's Tailor" data-ta="✂ நிறுவனர் &amp; தலைமை கலைஞர் · நண்பன் தையல்">✂ Founder &amp; Head Craftsman · Friend's Tailor</div>
+          <p class="m-quote" data-en='"Every stitch I make carries years of love, dedication, and the desire to see my customers walk out with confidence. Tailoring is not just a craft — it is an art form passed through time."' data-ta='"நான் செய்யும் ஒவ்வொரு தையலும் ஆண்டுகளின் அன்பு மற்றும் அர்ப்பணிப்பை கொண்டுள்ளது. தையல் வெறும் கைவினை மட்டுமல்ல — அது காலத்தால் கடந்து வரும் கலை வடிவம்."'>"Every stitch I make carries years of love, dedication, and the desire to see my customers walk out with confidence. Tailoring is not just a craft — it is an art form passed through time."</p>
+          <div class="m-badges">
+            <span class="m-badge" data-en="30+ Years" data-ta="30+ ஆண்டுகள்">30+ Years</span>
+            <span class="m-badge" data-en="Master Tailor" data-ta="மாஸ்டர் தையல்காரர்">Master Tailor</span>
+            <span class="m-badge" data-en="Ambur's Trusted" data-ta="அம்பூரின் நம்பகமான">Ambur's Trusted</span>
+          </div>
+        </div>
+        <div class="legacy-timeline" style="margin-top:24px">
+          <div class="tl-item"><div class="tl-year">2006</div><div class="tl-text" data-en="Friend's Tailor was founded on Somalapuram Road by Master Tailor ANBU with a big dream." data-ta="நண்பன் தையல் ANBU அவர்களால் சோமலாபுரம் சாலையில் நிறுவப்பட்டது.">Friend's Tailor was founded on Somalapuram Road by Master Tailor ANBU with a big dream.</div></div>
+          <div class="tl-item"><div class="tl-year">2010s</div><div class="tl-text" data-en="Expanded to women's and kids' tailoring, earning city-wide trust across Ambur." data-ta="பெண்கள் மற்றும் குழந்தைகளுக்கான தையலுக்கு விரிவடைந்து நகர நம்பிக்கை பெற்றது.">Expanded to women's and kids' tailoring, earning city-wide trust across Ambur.</div></div>
+          <div class="tl-item"><div class="tl-year">2015+</div><div class="tl-text" data-en="Became the go-to shop for wedding and festival outfits across Ambur and beyond." data-ta="திருமண மற்றும் திருவிழா ஆடைகளுக்கான முதல் தேர்வாக மாறியது.">Became the go-to shop for wedding and festival outfits across Ambur and beyond.</div></div>
+          <div class="tl-item" style="border-left:none;padding-bottom:0"><div class="tl-year" data-en="Today" data-ta="இன்று">Today</div><div class="tl-text" data-en="Serving thousands of happy customers with the same warmth and precision as day one." data-ta="முதல் நாளின் அதே அன்பு மற்றும் துல்லியத்துடன் ஆயிரக்கணக்கான வாடிக்கையாளர்களுக்கு சேவை.">Serving thousands of happy customers with the same warmth and precision as day one.</div></div>
+        </div>
+      </div>
+      <div class="fi">
+        <span class="section-label" data-en="Our Legacy" data-ta="எங்கள் பாரம்பரியம்">Our Legacy</span>
+        <h2 class="section-title" style="margin-bottom:6px"><span data-en="Three Decades of" data-ta="மூன்று தசாப்தங்களின்">Three Decades of</span><br/><span style="color:var(--gold)" data-en="Crafted Excellence" data-ta="கைவினை சிறப்பு">Crafted Excellence</span></h2>
+        <div class="gold-divider" style="margin-bottom:16px"></div>
+        <p class="section-sub" data-en="Friend's Tailor has been part of Ambur's fabric for over 30 years. What started as a humble tailoring shop has grown into a trusted name for generations of families." data-ta="நண்பன் தையல் 30 ஆண்டுகளுக்கும் மேலாக அம்பூரின் ஒரு பகுதியாக உள்ளது.">Friend's Tailor has been part of Ambur's fabric for over 30 years. What started as a humble tailoring shop has grown into a trusted name for generations of families.</p>
+        <p class="section-sub" style="margin-top:12px" data-en="We believe a perfectly tailored garment is not just clothing — it's confidence you wear." data-ta="சரியாக தைக்கப்பட்ட ஆடை வெறும் உடை மட்டுமல்ல — அது நீங்கள் அணியும் நம்பிக்கை.">We believe a perfectly tailored garment is not just clothing — it's confidence you wear.</p>
+        <div class="about-stats">
+          <div class="astat"><div class="astat-num">5000+</div><div class="astat-label" data-en="Garments Crafted" data-ta="தயாரிக்கப்பட்ட ஆடைகள்">Garments Crafted</div></div>
+          <div class="astat"><div class="astat-num">98%</div><div class="astat-label" data-en="Satisfied Customers" data-ta="திருப்தியான வாடிக்கையாளர்கள்">Satisfied Customers</div></div>
+          <div class="astat"><div class="astat-num">100+</div><div class="astat-label" data-en="Bulk Orders Completed" data-ta="மொத்த ஆர்டர்கள் முடிந்தவை">Bulk Orders Completed</div></div>
+          <div class="astat"><div class="astat-num">30+</div><div class="astat-label" data-en="Years of Service" data-ta="சேவை ஆண்டுகள்">Years of Service</div></div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
+          <button class="btn btn-gold" onclick="openModal('booking')" data-en="Book Now ✂" data-ta="இப்போது முன்பதிவு ✂">Book Now ✂</button>
+          <a href="tel:8667288276" class="btn btn-navy" data-en="📞 Call Us" data-ta="📞 அழைக்கவும்">📞 Call Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ GALLERY ════════════════ -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-header fi">
+      <span class="section-label light" data-en="Our Work" data-ta="எங்கள் வேலை">Our Work</span>
+      <h2 class="section-title light" data-en="Craftsmanship Gallery" data-ta="கைவினை கேலரி">Craftsmanship Gallery</h2>
+      <div class="gold-divider"></div>
+      <p class="section-sub light" data-en="A glimpse of garments crafted with love and precision." data-ta="அன்பு மற்றும் துல்லியத்துடன் தைக்கப்பட்ட ஆடைகளின் ஒரு பார்வை.">A glimpse of garments crafted with love and precision.</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Default gallery items rendered by JS -->
+    </div>
+    <div style="text-align:center;margin-top:28px">
+      <button class="btn btn-outline-gold" onclick="scrollToGallery()" data-en="View Full Gallery ↑" data-ta="முழு கேலரி காண்க ↑">View Full Gallery ↑</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ OFFERS ════════════════ -->
+<section id="offers">
+  <div class="container">
+    <div class="section-header fi">
+      <span class="section-label" data-en="Special Deals" data-ta="சிறப்பு சலுகைகள்">Special Deals</span>
+      <h2 class="section-title" data-en="Seasonal Offers &amp; Specials" data-ta="பருவகால சலுகைகள் &amp; சிறப்புகள்">Seasonal Offers &amp; Specials</h2>
+      <div class="gold-divider"></div>
+      <p class="section-sub" data-en="Celebrate every occasion with exclusive stitching offers crafted just for you." data-ta="ஒவ்வொரு சந்தர்ப்பத்தையும் உங்களுக்கென்றே வடிவமைக்கப்பட்ட சலுகைகளுடன் கொண்டாடுங்கள்.">Celebrate every occasion with exclusive stitching offers crafted just for you.</p>
+    </div>
+    <div class="offers-grid" id="offersGrid">
+      <!-- Rendered by JS from localStorage -->
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ TESTIMONIALS ════════════════ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header fi">
+      <span class="section-label" data-en="Customer Love" data-ta="வாடிக்கையாளர் அன்பு">Customer Love</span>
+      <h2 class="section-title" data-en="What Our Customers Say" data-ta="எங்கள் வாடிக்கையாளர்கள் சொல்வது">What Our Customers Say</h2>
+      <div class="gold-divider"></div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card fi"><div class="testi-q">"</div><div class="testi-stars">★★★★★</div><p class="testi-text" data-en="My wedding saree blouse was stitched perfectly. The fit was exactly as I wanted. Friend's Tailor has been my family's go-to shop!" data-ta="என் திருமண சேலை ரவிக்கை சரியாக தைக்கப்பட்டது. நண்பன் தையல் எங்கள் குடும்பத்தின் முதல் தேர்வு!">My wedding saree blouse was stitched perfectly. The fit was exactly as I wanted. Friend's Tailor has been my family's go-to shop!</p><div class="testi-author"><div class="testi-av">F</div><div><div class="testi-name">Fatima Begum</div><div class="testi-detail" data-en="Blouse Stitching · Ambur" data-ta="ரவிக்கை தைப்பு · அம்பூர்">Blouse Stitching · Ambur</div></div></div></div>
+      <div class="testi-card fi"><div class="testi-q">"</div><div class="testi-stars">★★★★★</div><p class="testi-text" data-en="Ordered 25 school uniforms in bulk. Delivered on time with perfect stitching. Highly recommend for bulk orders!" data-ta="25 பள்ளி சீருடைகளை மொத்தமாக ஆர்டர் செய்தேன். சரியான நேரத்தில் டெலிவரி. மிகவும் பரிந்துரைக்கிறேன்!">Ordered 25 school uniforms in bulk. Delivered on time with perfect stitching. Highly recommend for bulk orders!</p><div class="testi-author"><div class="testi-av">R</div><div><div class="testi-name">Rajesh Kumar</div><div class="testi-detail" data-en="Bulk Uniforms · Ambur" data-ta="மொத்த சீருடை · அம்பூர்">Bulk Uniforms · Ambur</div></div></div></div>
+      <div class="testi-card fi"><div class="testi-q">"</div><div class="testi-stars">★★★★★</div><p class="testi-text" data-en="The sherwani stitched for my wedding was absolutely beautiful. Fitting and embroidery beyond my expectations. Thank you ANBU sir!" data-ta="என் திருமணத்திற்காக தைக்கப்பட்ட ஷெர்வானி மிகவும் அழகாக இருந்தது. ANBU அவர்களுக்கு நன்றி!">The sherwani stitched for my wedding was absolutely beautiful. Fitting and embroidery beyond my expectations. Thank you ANBU sir!</p><div class="testi-author"><div class="testi-av">A</div><div><div class="testi-name">Amir Hussain</div><div class="testi-detail" data-en="Wedding Sherwani · Ambur" data-ta="திருமண ஷெர்வானி · அம்பூர்">Wedding Sherwani · Ambur</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ BOOKING CTA ════════════════ -->
+<section id="book-cta">
+  <div class="container">
+    <div class="cta-inner fi">
+      <span class="section-label light" data-en="Ready to Wear Confidence?" data-ta="நம்பிக்கையை அணிய தயாரா?">Ready to Wear Confidence?</span>
+      <h2 class="section-title light" style="font-size:clamp(1.8rem,4vw,2.9rem);text-align:center">
+        <span data-en="Book Your " data-ta="உங்கள் ">Book Your </span><span style="color:var(--gold-light)" data-en="Tailoring" data-ta="தையல்">Tailoring</span><br/>
+        <span data-en="Appointment Today" data-ta="முன்பதிவை இன்றே">Appointment Today</span>
+      </h2>
+      <p class="section-sub light" style="text-align:center;margin:14px auto 0" data-en="Walk in or book online. Perfect fit guaranteed for men, women &amp; kids across Ambur." data-ta="வாருங்கள் அல்லது ஆன்லைனில் முன்பதிவு செய்யுங்கள். அம்பூர் முழுவதும் சரியான அளவு உறுதி.">Walk in or book online. Perfect fit guaranteed for men, women &amp; kids across Ambur.</p>
+      <div class="cta-buttons">
+        <button class="btn btn-gold" style="padding:14px 34px;font-size:0.93rem" onclick="openModal('booking')" data-en="✂ Book Appointment Now" data-ta="✂ இப்போதே முன்பதிவு">✂ Book Appointment Now</button>
+        <a href="https://wa.me/918667288276" target="_blank" class="btn btn-outline-light" style="padding:14px 34px;font-size:0.93rem" data-en="💬 WhatsApp Us" data-ta="💬 வாட்ஸ்அப்">💬 WhatsApp Us</a>
+      </div>
+      <p style="font-family:Poppins,sans-serif;font-size:0.76rem;color:rgba(255,255,255,0.38);text-align:center;margin-top:18px" data-en="📍 Somalapuram Road, A-Kaspa, Ambur  |  ⏰ Open 9AM – 10PM Daily" data-ta="📍 சோமலாபுரம் சாலை, ஏ-காஸ்பா, அம்பூர்  |  ⏰ தினமும் காலை 9 – இரவு 10">📍 Somalapuram Road, A-Kaspa, Ambur &nbsp;|&nbsp; ⏰ Open 9AM – 10PM Daily</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ CONTACT ════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header fi">
+      <span class="section-label" data-en="Get In Touch" data-ta="தொடர்பு கொள்ளுங்கள்">Get In Touch</span>
+      <h2 class="section-title" data-en="Visit or Contact Us" data-ta="வாருங்கள் அல்லது தொடர்பு கொள்ளுங்கள்">Visit or Contact Us</h2>
+      <div class="gold-divider"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="fi">
+        <span class="section-label" data-en="Contact Details" data-ta="தொடர்பு விவரங்கள்">Contact Details</span>
+        <h3 class="cinzel" style="font-size:1.45rem;color:var(--text-heading);font-weight:700;margin-bottom:8px">Friend's Tailor</h3>
+        <p class="section-sub" data-en="Visit us or reach out anytime during business hours." data-ta="வணிக நேரத்தில் எந்த நேரத்திலும் தொடர்பு கொள்ளுங்கள்.">Visit us or reach out anytime during business hours.</p>
+        <div class="contact-blocks">
+          <div class="cb"><div class="cb-icon">📍</div><div><div class="cb-label" data-en="Address" data-ta="முகவரி">Address</div><div class="cb-value" data-en="Somalapuram Road, A-Kaspa, Ambur" data-ta="சோமலாபுரம் சாலை, ஏ-காஸ்பா, அம்பூர்">Somalapuram Road, A-Kaspa, Ambur</div></div></div>
+          <div class="cb"><div class="cb-icon">📞</div><div><div class="cb-label" data-en="Phone" data-ta="தொலைபேசி">Phone</div><div class="cb-value">86672 88276</div></div></div>
+          <div class="cb"><div class="cb-icon">⏰</div><div><div class="cb-label" data-en="Opening Hours" data-ta="திறக்கும் நேரம்">Opening Hours</div><div class="cb-value" data-en="Monday – Sunday: 9:00 AM – 10:00 PM" data-ta="திங்கள் – ஞாயிறு: காலை 9:00 – இரவு 10:00">Monday – Sunday: 9:00 AM – 10:00 PM</div></div></div>
+        </div>
+        <div class="contact-actions">
+          <a href="tel:8667288276" class="btn btn-navy" data-en="📞 Call Now" data-ta="📞 இப்போது அழைக்கவும்">📞 Call Now</a>
+          <a href="https://wa.me/918667288276" target="_blank" class="btn btn-gold" data-en="💬 WhatsApp" data-ta="💬 வாட்ஸ்அப்">💬 WhatsApp</a>
+        </div>
+      </div>
+      <div class="fi">
+        <div class="map-ph">
+          <div style="font-size:2.2rem">🗺️</div>
+          <p style="font-size:1rem;font-weight:600;color:var(--text-heading)" data-en="Google Maps" data-ta="கூகிள் வரைபடம்">Google Maps</p>
+          <p data-en="Map will be embedded here" data-ta="வரைபடம் இங்கே சேர்க்கப்படும்">Map will be embedded here</p>
+          <p data-en="Somalapuram Road, A-Kaspa, Ambur" data-ta="சோமலாபுரம் சாலை, ஏ-காஸ்பா, அம்பூர்">Somalapuram Road, A-Kaspa, Ambur</p>
+          <button class="btn btn-outline-gold btn-sm" data-en="Get Directions →" data-ta="வழி கண்டுபிடி →">Get Directions →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ FAQ ════════════════ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header fi">
+      <span class="section-label" data-en="Frequently Asked" data-ta="அடிக்கடி கேட்கப்படும்">Frequently Asked</span>
+      <h2 class="section-title" data-en="Questions &amp; Answers" data-ta="கேள்விகள் &amp; பதில்கள்">Questions &amp; Answers</h2>
+      <div class="gold-divider"></div>
+    </div>
+    <div class="faq-grid" id="faqGrid"></div>
+  </div>
+</section>
+
+<!-- ════════════════ ADMIN PANEL (hidden until admin login) ════════════════ -->
+<section id="adminPanel">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:28px">
+      <span class="section-label light">Admin Panel</span>
+      <h2 class="section-title light">Business Dashboard</h2>
+    </div>
+    <div class="dash-wrap">
+      <div class="dash-topbar">
+        <div class="dash-ttl">✂ FRIEND'S TAILOR — Admin Dashboard</div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <span style="font-family:Poppins,sans-serif;font-size:0.7rem;color:rgba(255,255,255,0.38)" id="adminDate"></span>
+          <div style="width:30px;height:30px;border-radius:50%;background:var(--gold-bright);display:flex;align-items:center;justify-content:center;font-size:0.82rem;font-weight:700;color:#fff;font-family:Cinzel,serif">A</div>
+          <button onclick="adminLogout()" style="font-family:Poppins,sans-serif;font-size:0.72rem;font-weight:600;color:rgba(255,100,100,0.8);background:rgba(255,100,100,0.1);border:1px solid rgba(255,100,100,0.3);border-radius:15px;padding:4px 12px;cursor:pointer">Logout</button>
+        </div>
+      </div>
+      <div class="dash-body">
+        <!-- Sidebar nav -->
+        <div class="dash-side">
+          <div class="d-nav active" onclick="showAdminTab('overview',this)">📊 Overview</div>
+          <div class="d-nav" onclick="showAdminTab('orders',this)">📋 Orders</div>
+          <div class="d-nav" onclick="showAdminTab('services',this)">✂️ Services</div>
+          <div class="d-nav" onclick="showAdminTab('offers',this)">🏷️ Offers</div>
+          <div class="d-nav" onclick="showAdminTab('gallery',this)">🖼️ Gallery</div>
+        </div>
+        <!-- Main content area -->
+        <div class="dash-main">
+
+          <!-- OVERVIEW TAB -->
+          <div class="admin-panel active" id="adminTab-overview">
+            <div class="d-stats" id="adminStats"></div>
+            <div style="font-family:Poppins,sans-serif;font-size:0.72rem;font-weight:700;color:rgba(255,255,255,0.5);margin-bottom:11px;letter-spacing:0.1em;text-transform:uppercase">Recent Bookings</div>
+            <div class="d-table">
+              <div class="d-thead">
+                <span>Order ID</span><span>Customer</span><span>Service</span><span>Date</span><span>Status</span>
+              </div>
+              <div id="adminOrderRows"></div>
+            </div>
+          </div>
+
+          <!-- ORDERS TAB -->
+          <div class="admin-panel" id="adminTab-orders">
+            <div class="admin-section-title">All Bookings</div>
+            <div class="d-table">
+              <div class="d-thead">
+                <span>Order ID</span><span>Customer</span><span>Service</span><span>Date</span><span>Status</span>
+              </div>
+              <div id="adminAllOrders"></div>
+            </div>
+          </div>
+
+          <!-- SERVICES TAB -->
+          <div class="admin-panel" id="adminTab-services">
+            <div class="admin-section-title">Manage Services</div>
+            <div class="admin-form-row">
+              <input id="newSvcName" type="text" placeholder="Service name (EN)"/>
+              <input id="newSvcNameTa" type="text" placeholder="Service name (Tamil)"/>
+              <input id="newSvcPrice" type="text" placeholder="Price (e.g. Starting ₹250)"/>
+              <select id="newSvcCat">
+                <option value="men">Men</option>
+                <option value="women">Women</option>
+                <option value="kids">Kids</option>
+                <option value="urgent">Urgent</option>
+                <option value="bulk">Bulk</option>
+                <option value="alteration">Alteration</option>
+                <option value="wedding">Wedding</option>
+              </select>
+              <button class="admin-add-btn" onclick="addCustomService()">+ Add Service</button>
+            </div>
+            <div id="customServicesList"></div>
+          </div>
+
+          <!-- OFFERS TAB -->
+          <div class="admin-panel" id="adminTab-offers">
+            <div class="admin-section-title">Manage Offers</div>
+            <div class="admin-form-row">
+              <input id="newOfferTitle" type="text" placeholder="Offer title"/>
+              <input id="newOfferSub" type="text" placeholder="Subtitle / description"/>
+              <input id="newOfferChip" type="text" placeholder="Chip text (e.g. 20% OFF)"/>
+              <input id="newOfferValidity" type="text" placeholder="Valid till..."/>
+              <input id="newOfferEmoji" type="text" placeholder="Emoji (e.g. 💍)" style="max-width:80px"/>
+              <button class="admin-add-btn" onclick="addOffer()">+ Add Offer</button>
+            </div>
+            <div id="adminOffersList"></div>
+          </div>
+
+          <!-- GALLERY TAB -->
+          <div class="admin-panel" id="adminTab-gallery">
+            <div class="admin-section-title">Manage Gallery</div>
+            <div class="admin-form-row">
+              <input id="newGalleryLabel" type="text" placeholder="Image label (e.g. Men's Shirt)"/>
+              <input id="newGalleryColor" type="color" value="#243756" style="width:52px;padding:4px;cursor:pointer"/>
+              <input id="newGalleryEmoji" type="text" placeholder="Emoji" style="max-width:70px"/>
+              <button class="admin-add-btn" onclick="addGalleryItem()">+ Add Item</button>
+            </div>
+            <div id="adminGalleryList"></div>
+          </div>
+
+        </div><!-- end dash-main -->
+      </div><!-- end dash-body -->
+    </div><!-- end dash-wrap -->
+  </div>
+</section>
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="ft-brand">
+      <span class="flogo cinzel">FRIEND'S TAILOR<small data-en="Wear Confidence, Tailored for You" data-ta="நம்பிக்கையை அணியுங்கள், உங்களுக்காக தையல்">Wear Confidence, Tailored for You</small></span>
+      <p class="ft-about" data-en="Three decades of master tailoring in Ambur by Master Tailor ANBU. Crafting perfectly fitted garments for men, women, and kids." data-ta="மாஸ்டர் தையல்காரர் ANBU அவர்களால் அம்பூரில் மூன்று தசாப்தங்களின் மாஸ்டர் தையல்.">Three decades of master tailoring in Ambur by Master Tailor ANBU. Crafting perfectly fitted garments for men, women, and kids.</p>
+      <a href="https://wa.me/918667288276" target="_blank" class="ft-wa">💬 WhatsApp: 86672 88276</a>
+    </div>
+    <div>
+      <div class="ft-title" data-en="Quick Links" data-ta="விரைவு இணைப்புகள்">Quick Links</div>
+      <div class="ft-links">
+        <a href="#hero" class="ft-link" data-en="Home" data-ta="முகப்பு">Home</a>
+        <a href="#services" class="ft-link" data-en="Services" data-ta="சேவைகள்">Services</a>
+        <a href="#about" class="ft-link" data-en="About Us" data-ta="எங்களை பற்றி">About Us</a>
+        <a href="#gallery" class="ft-link" data-en="Gallery" data-ta="கேலரி">Gallery</a>
+        <a href="#offers" class="ft-link" data-en="Offers" data-ta="சலுகைகள்">Offers</a>
+        <a href="#testimonials" class="ft-link" data-en="Reviews" data-ta="விமர்சனங்கள்">Reviews</a>
+      </div>
+    </div>
+    <div>
+      <div class="ft-title" data-en="Our Services" data-ta="எங்கள் சேவைகள்">Our Services</div>
+      <div class="ft-links">
+        <a href="#services" class="ft-link" data-en="Men's Tailoring" data-ta="ஆண்கள் தையல்">Men's Tailoring</a>
+        <a href="#services" class="ft-link" data-en="Women's Tailoring" data-ta="பெண்கள் தையல்">Women's Tailoring</a>
+        <a href="#services" class="ft-link" data-en="Kids Stitching" data-ta="குழந்தைகள் தைப்பு">Kids Stitching</a>
+        <a href="#services" class="ft-link" data-en="Saree &amp; Blouse" data-ta="சேலை &amp; ரவிக்கை">Saree &amp; Blouse</a>
+        <a href="#services" class="ft-link" data-en="Wedding Wear" data-ta="திருமண ஆடை">Wedding Wear</a>
+        <a href="#services" class="ft-link" data-en="Alterations" data-ta="திருத்தங்கள்">Alterations</a>
+      </div>
+    </div>
+    <div>
+      <div class="ft-title" data-en="Contact" data-ta="தொடர்பு">Contact</div>
+      <div class="ft-ci"><span>📍</span><span data-en="Somalapuram Road, A-Kaspa, Ambur" data-ta="சோமலாபுரம் சாலை, ஏ-காஸ்பா, அம்பூர்">Somalapuram Road, A-Kaspa, Ambur</span></div>
+      <div class="ft-ci"><span>📞</span><span>86672 88276</span></div>
+      <div class="ft-ci"><span>⏰</span><span data-en="9:00 AM – 10:00 PM · All Days" data-ta="காலை 9:00 – இரவு 10:00 · அனைத்து நாட்களும்">9:00 AM – 10:00 PM · All Days</span></div>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <p>© 2025 <span>Friend's Tailor</span>. All rights reserved. Ambur, Tamil Nadu.</p>
+    <p>Crafted with ❤️ by <span>Master Tailor ANBU</span></p>
+  </div>
+</footer>
+
+<!-- ════════════════ FLOAT BOOK BUTTON ════════════════ -->
+<button class="float-book" onclick="openModal('booking')" data-en="✂ Book Now" data-ta="✂ முன்பதிவு">✂ Book Now</button>
+
+<!-- ════════════════ TOAST ════════════════ -->
+<div id="toast"></div>
+
+<!-- ══════════════════════════════════════════════
+     BOOKING MODAL
+══════════════════════════════════════════════ -->
+<div class="modal-ov" id="bookingModal" onclick="closeOnBg(event,'bookingModal')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-x" onclick="closeModal('bookingModal')" title="Close">✕</button>
+
+    <!-- FORM VIEW -->
+    <div id="bookingForm">
+      <div class="modal-title cinzel" data-en="Book Appointment" data-ta="முன்பதிவு செய்யுங்கள்">Book Appointment</div>
+      <div class="modal-sub" data-en="Fill in your details to book your tailoring appointment." data-ta="முன்பதிவுக்கு விவரங்களை பூர்த்தி செய்யுங்கள்.">Fill in your details to book your tailoring appointment.</div>
+      <div class="mnote"><strong>📍 Service Area:</strong> Booking and delivery available within Ambur only.</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Full Name *</label>
+          <input class="form-input" id="bName" type="text" placeholder="Your full name"/>
+          <div class="field-err" id="bNameErr">Please enter your name</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number *</label>
+          <input class="form-input" id="bPhone" type="tel" placeholder="10-digit mobile number"/>
+          <div class="field-err" id="bPhoneErr">Enter a valid 10-digit number</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Service Required *</label>
+        <select class="form-sel" id="bService">
+          <option value="">Select a service...</option>
+          <option>Shirt Stitching</option>
+          <option>Pant Stitching</option>
+          <option>Blouse Stitching</option>
+          <option>Saree Stitching</option>
+          <option>Kids Dress Stitching</option>
+          <option>Alteration</option>
+          <option>Wedding Dress Stitching</option>
+          <option>Uniform Stitching</option>
+          <option>Bulk Order</option>
+          <option>Urgent Stitching</option>
+        </select>
+        <div class="field-err" id="bServiceErr">Please select a service</div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Order Type</label>
+          <select class="form-sel" id="bOrderType">
+            <option>Normal Stitching</option>
+            <option>Urgent Stitching</option>
+            <option>Bulk Order</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Preferred Date *</label>
+          <input class="form-input" id="bDate" type="date"/>
+          <div class="field-err" id="bDateErr">Please select a date</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Upload Design / Reference Image</label>
+        <div class="upzone" onclick="document.getElementById('bFileInput').click()">
+          <div class="uicon">📷</div>
+          <p id="bFileLabel">Tap to upload design reference or fabric photo</p>
+          <input type="file" id="bFileInput" style="display:none" accept="image/*" onchange="handleFileUpload(this)"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Special Instructions</label>
+        <textarea class="form-ta" id="bNotes" placeholder="Any special requests, notes or design details..."></textarea>
+      </div>
+      <!-- Terms checkbox — confirm button disabled until checked -->
+      <div class="check-row">
+        <input type="checkbox" id="bTerms" onchange="toggleConfirmBtn()"/>
+        <label for="bTerms">I agree to the service terms and confirm that I am booking within Ambur service area. Friend's Tailor will contact me to confirm the appointment.</label>
+      </div>
+      <button class="btn btn-gold" id="confirmBookingBtn" style="width:100%;justify-content:center;padding:13px" onclick="submitBooking()" disabled>✂ Confirm Booking</button>
+      <p style="font-family:Poppins,sans-serif;font-size:0.7rem;color:var(--text-muted);text-align:center;margin-top:11px">We'll contact you on your phone number to confirm your appointment.</p>
+    </div>
+
+    <!-- SUCCESS VIEW -->
+    <div class="success-banner" id="bookingSuccess">
+      <div class="sb-icon">✅</div>
+      <div class="sb-title">Booking Confirmed!</div>
+      <div class="sb-sub" id="bookingSuccessMsg">Your appointment has been booked. We'll call you to confirm.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     LOGIN / SIGNUP MODAL
+══════════════════════════════════════════════ -->
+<div class="modal-ov" id="loginModal" onclick="closeOnBg(event,'loginModal')">
+  <div class="modal-box sm" onclick="event.stopPropagation()">
+    <button class="modal-x" onclick="closeModal('loginModal')" title="Close">✕</button>
+
+    <!-- Tab switcher -->
+    <div class="ltabs" id="authTabs">
+      <button class="ltab active" onclick="switchAuthTab('login',this)" data-en="Login" data-ta="உள்நுழைவு">Login</button>
+      <button class="ltab" onclick="switchAuthTab('signup',this)" data-en="Sign Up" data-ta="பதிவு செய்யுங்கள்">Sign Up</button>
+      <button class="ltab" onclick="switchAuthTab('adminLogin',this)" data-en="Admin" data-ta="நிர்வாகி">Admin</button>
+    </div>
+
+    <!-- LOGIN PANEL -->
+    <div id="authPanel-login">
+      <div class="modal-title cinzel">Welcome Back</div>
+      <div class="modal-sub">Login to book appointments and track your orders.</div>
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <input class="form-input" id="loginPhone" type="tel" placeholder="Registered phone number"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" id="loginPass" type="password" placeholder="Your password"/>
+      </div>
+      <div class="field-err show" id="loginErr" style="margin-bottom:10px;display:none;font-size:0.78rem;padding:8px 12px;background:#fff0f0;border-radius:8px;border:1px solid #ffc0c0"></div>
+      <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="doLogin()">Login →</button>
+      <div class="divdr"><span>or</span></div>
+      <button class="guest-btn" onclick="doGuestLogin()">👁️ Continue as Guest (Browse Only)</button>
+      <div class="auth-toggle">Don't have an account? <a onclick="switchAuthTab('signup',document.querySelectorAll('.ltab')[1])">Sign Up Free</a></div>
+    </div>
+
+    <!-- SIGNUP PANEL -->
+    <div id="authPanel-signup" style="display:none">
+      <div class="modal-title cinzel">Create Account</div>
+      <div class="modal-sub">Sign up to book tailoring appointments easily.</div>
+      <div class="form-group">
+        <label class="form-label">Full Name *</label>
+        <input class="form-input" id="signupName" type="text" placeholder="Your full name"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number *</label>
+        <input class="form-input" id="signupPhone" type="tel" placeholder="10-digit mobile number"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password *</label>
+        <input class="form-input" id="signupPass" type="password" placeholder="Create a password (min 6 chars)"/>
+      </div>
+      <div class="field-err show" id="signupErr" style="margin-bottom:10px;display:none;font-size:0.78rem;padding:8px 12px;background:#fff0f0;border-radius:8px;border:1px solid #ffc0c0"></div>
+      <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="doSignup()">Create Account →</button>
+      <div class="auth-toggle">Already have an account? <a onclick="switchAuthTab('login',document.querySelectorAll('.ltab')[0])">Login</a></div>
+    </div>
+
+    <!-- ADMIN LOGIN PANEL -->
+    <div id="authPanel-adminLogin" style="display:none">
+      <div class="modal-title cinzel">Admin Access</div>
+      <div class="modal-sub">Restricted to authorized personnel only.</div>
+      <div class="mnote"><strong>🔒 Note:</strong> Admin registration is not open to public users.</div>
+      <div class="form-group">
+        <label class="form-label">Admin Username</label>
+        <input class="form-input" id="adminUser" type="text" placeholder="Enter admin username"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Admin Password</label>
+        <input class="form-input" id="adminPass" type="password" placeholder="Enter admin password"/>
+      </div>
+      <div class="field-err show" id="adminErr" style="margin-bottom:10px;display:none;font-size:0.78rem;padding:8px 12px;background:#fff0f0;border-radius:8px;border:1px solid #ffc0c0"></div>
+      <button class="btn btn-navy" style="width:100%;justify-content:center" onclick="doAdminLogin()">🔐 Admin Login</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     JAVASCRIPT — All logic
+══════════════════════════════════════════════ -->
+<script>
+/* ─────────────────────────────────────────
+   CONSTANTS & ADMIN CREDENTIALS
+───────────────────────────────────────── */
+const ADMIN_USER = 'admin';
+const ADMIN_PASS = 'admin123';
+
+/* ─────────────────────────────────────────
+   SPLASH
+───────────────────────────────────────── */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('splash').classList.add('hide'), 2700);
+  initApp();
+});
+
+/* ─────────────────────────────────────────
+   APP INIT — runs on every load
+───────────────────────────────────────── */
+function initApp() {
+  renderNavAuthArea();
+  renderServices('all');
+  renderOffers();
+  renderGallery();
+  renderFAQ();
+  setAdminDate();
+  if (isAdminSession()) showAdminPanel();
+}
+
+/* ─────────────────────────────────────────
+   LANGUAGE SYSTEM
+   All translatable elements carry data-en / data-ta
+───────────────────────────────────────── */
+let currentLang = localStorage.getItem('ft_lang') || 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('ft_lang', lang);
+
+  // Toggle button states
+  document.querySelectorAll('[id^="btnEN"], [id^="btnTA"]').forEach(btn => {
+    const isEN = btn.id === 'btnEN';
+    btn.classList.toggle('active', (lang === 'en' && isEN) || (lang === 'ta' && !isEN));
+  });
+
+  // Translate all data-en/data-ta elements
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const val = el.getAttribute(`data-${lang}`);
+    if (!val) return;
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') { el.placeholder = val; return; }
+    if (el.tagName === 'OPTION') { el.textContent = val; return; }
+    if (el.children.length === 0) el.textContent = val;
+  });
+
+  // Re-render dynamic content
+  renderServices(currentFilter);
+  renderOffers();
+  renderFAQ();
+  document.documentElement.lang = lang;
+}
+
+// Apply saved language on load
+document.addEventListener('DOMContentLoaded', () => setLang(currentLang));
+
+/* ─────────────────────────────────────────
+   SCROLL FADE-IN
+───────────────────────────────────────── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('vis'), i * 70);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+function observeFI() {
+  document.querySelectorAll('.fi:not(.vis)').forEach(el => observer.observe(el));
+}
+window.addEventListener('DOMContentLoaded', observeFI);
+
+/* ─────────────────────────────────────────
+   TOAST
+───────────────────────────────────────── */
+function showToast(msg, duration = 2800) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), duration);
+}
+
+/* ─────────────────────────────────────────
+   MODAL SYSTEM
+───────────────────────────────────────── */
+function openModal(type) {
+  const id = type === 'booking' ? 'bookingModal' : 'loginModal';
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeOnBg(e, id) {
+  if (e.target.id === id) closeModal(id);
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal('bookingModal'); closeModal('loginModal'); }
+});
+
+/* ─────────────────────────────────────────
+   MOBILE MENU
+───────────────────────────────────────── */
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+/* ─────────────────────────────────────────
+   SMOOTH SCROLL
+───────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); window.scrollTo({ top: t.offsetTop - 74, behavior: 'smooth' }); }
+    });
+  });
+});
+function scrollToGallery() {
+  document.getElementById('gallery').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ─────────────────────────────────────────
+   AUTH — localStorage simulation
+   Users stored as: ft_users = [{name, phone, password}]
+   Session: ft_session = {name, phone, role: 'customer'|'admin'|'guest'}
+───────────────────────────────────────── */
+function getUsers() { return JSON.parse(localStorage.getItem('ft_users') || '[]'); }
+function saveUsers(u) { localStorage.setItem('ft_users', JSON.stringify(u)); }
+function getSession() { return JSON.parse(localStorage.getItem('ft_session') || 'null'); }
+function setSession(s) { localStorage.setItem('ft_session', JSON.stringify(s)); }
+function clearSession() { localStorage.removeItem('ft_session'); }
+function isAdminSession() { const s = getSession(); return s && s.role === 'admin'; }
+function isLoggedIn() { const s = getSession(); return s && (s.role === 'customer' || s.role === 'admin'); }
+
+/* Signup */
+function doSignup() {
+  const name = document.getElementById('signupName').value.trim();
+  const phone = document.getElementById('signupPhone').value.trim();
+  const pass = document.getElementById('signupPass').value;
+  const errEl = document.getElementById('signupErr');
+
+  if (!name) { showAuthErr('signupErr','Please enter your name'); return; }
+  if (!/^\d{10}$/.test(phone)) { showAuthErr('signupErr','Enter a valid 10-digit phone number'); return; }
+  if (pass.length < 6) { showAuthErr('signupErr','Password must be at least 6 characters'); return; }
+
+  const users = getUsers();
+  if (users.find(u => u.phone === phone)) { showAuthErr('signupErr','Phone number already registered'); return; }
+
+  users.push({ name, phone, password: pass });
+  saveUsers(users);
+  setSession({ name, phone, role: 'customer' });
+  errEl.style.display = 'none';
+  closeModal('loginModal');
+  renderNavAuthArea();
+  showToast(`Welcome, ${name}! Account created.`);
+}
+
+/* Login */
+function doLogin() {
+  const phone = document.getElementById('loginPhone').value.trim();
+  const pass = document.getElementById('loginPass').value;
+
+  if (!phone || !pass) { showAuthErr('loginErr','Please fill in all fields'); return; }
+
+  const users = getUsers();
+  const user = users.find(u => u.phone === phone && u.password === pass);
+  if (!user) { showAuthErr('loginErr','Invalid phone number or password'); return; }
+
+  setSession({ name: user.name, phone: user.phone, role: 'customer' });
+  document.getElementById('loginErr').style.display = 'none';
+  closeModal('loginModal');
+  renderNavAuthArea();
+  showToast(`Welcome back, ${user.name}!`);
+}
+
+/* Guest login */
+function doGuestLogin() {
+  setSession({ name: 'Guest', phone: '', role: 'guest' });
+  closeModal('loginModal');
+  renderNavAuthArea();
+  showToast('Browsing as Guest. Login to book appointments.');
+}
+
+/* Admin login */
+function doAdminLogin() {
+  const user = document.getElementById('adminUser').value.trim();
+  const pass = document.getElementById('adminPass').value;
+  if (user !== ADMIN_USER || pass !== ADMIN_PASS) {
+    showAuthErr('adminErr', 'Invalid admin credentials'); return;
+  }
+  setSession({ name: 'Admin', phone: '', role: 'admin' });
+  document.getElementById('adminErr').style.display = 'none';
+  closeModal('loginModal');
+  renderNavAuthArea();
+  showAdminPanel();
+  refreshAdminDashboard();
+  showToast('Admin logged in. Welcome!');
+}
+
+/* Logout */
+function doLogout() {
+  clearSession();
+  hideAdminPanel();
+  renderNavAuthArea();
+  showToast('Logged out successfully.');
+}
+function adminLogout() { doLogout(); }
+
+/* Auth error helper */
+function showAuthErr(id, msg) {
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+/* Render nav auth area based on session */
+function renderNavAuthArea() {
+  const area = document.getElementById('navAuthArea');
+  const session = getSession();
+  if (!session) {
+    area.innerHTML = `
+      <button class="btn btn-outline-navy btn-sm" onclick="openModal('login')">Login</button>
+      <button class="btn btn-gold btn-sm" onclick="openModal('booking')">Book Now ✂</button>`;
+  } else if (session.role === 'guest') {
+    area.innerHTML = `
+      <span style="font-family:Poppins,sans-serif;font-size:0.78rem;color:var(--text-muted)">Guest</span>
+      <button class="btn btn-outline-navy btn-sm" onclick="doLogout()">Login</button>
+      <button class="btn btn-gold btn-sm" onclick="openModal('booking')">Book Now ✂</button>`;
+  } else if (session.role === 'admin') {
+    area.innerHTML = `
+      <div class="nav-user-chip">
+        <div class="nav-user-av">A</div>
+        <div class="nav-user-name">Admin</div>
+      </div>
+      <button class="btn btn-sm" style="background:#e53935;color:#fff;border-radius:30px;padding:7px 16px;font-family:Poppins,sans-serif;font-size:0.76rem;font-weight:600" onclick="doLogout()">Logout</button>`;
+  } else {
+    // Customer
+    const initials = session.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2);
+    area.innerHTML = `
+      <div class="nav-user-chip">
+        <div class="nav-user-av">${initials}</div>
+        <div class="nav-user-name">${session.name}</div>
+      </div>
+      <button class="btn btn-gold btn-sm" onclick="openModal('booking')">Book Now ✂</button>
+      <button class="btn-danger btn-sm" onclick="doLogout()" style="padding:7px 14px">Logout</button>`;
+  }
+}
+
+/* Switch auth tab */
+function switchAuthTab(tab, btn) {
+  document.querySelectorAll('.ltab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  ['login','signup','adminLogin'].forEach(t => {
+    const el = document.getElementById(`authPanel-${t}`);
+    if (el) el.style.display = t === tab ? 'block' : 'none';
+  });
+}
+
+/* ─────────────────────────────────────────
+   BOOKING — form validation + localStorage
+───────────────────────────────────────── */
+function toggleConfirmBtn() {
+  const cb = document.getElementById('bTerms');
+  document.getElementById('confirmBookingBtn').disabled = !cb.checked;
+}
+
+function handleFileUpload(input) {
+  const label = document.getElementById('bFileLabel');
+  if (input.files[0]) label.textContent = '✅ ' + input.files[0].name;
+}
+
+function submitBooking() {
+  // Validate fields
+  let valid = true;
+  const name = document.getElementById('bName').value.trim();
+  const phone = document.getElementById('bPhone').value.trim();
+  const service = document.getElementById('bService').value;
+  const date = document.getElementById('bDate').value;
+
+  const setErr = (id, errId, show) => {
+    document.getElementById(id).classList.toggle('error', show);
+    document.getElementById(errId).classList.toggle('show', show);
+    if (show) valid = false;
+  };
+
+  setErr('bName','bNameErr', !name);
+  setErr('bPhone','bPhoneErr', !/^\d{10}$/.test(phone));
+  setErr('bService','bServiceErr', !service);
+  setErr('bDate','bDateErr', !date);
+
+  if (!valid) return;
+
+  // Build booking object
+  const booking = {
+    id: 'FT-' + Date.now().toString().slice(-5),
+    name,
+    phone,
+    service,
+    orderType: document.getElementById('bOrderType').value,
+    date,
+    notes: document.getElementById('bNotes').value.trim(),
+    status: 'Pending',
+    bookedAt: new Date().toISOString()
+  };
+
+  // Check if user is logged in — if not, still allow booking but prompt
+  const session = getSession();
+  if (session && session.role === 'customer') booking.userId = session.phone;
+
+  // Save to localStorage
+  const bookings = JSON.parse(localStorage.getItem('ft_bookings') || '[]');
+  bookings.push(booking);
+  localStorage.setItem('ft_bookings', JSON.stringify(bookings));
+
+  // Show success
+  document.getElementById('bookingForm').style.display = 'none';
+  const sb = document.getElementById('bookingSuccess');
+  sb.classList.add('show');
+  document.getElementById('bookingSuccessMsg').textContent =
+    `Booking #${booking.id} confirmed for ${name}. We'll call ${phone} shortly.`;
+
+  // Reset form after 4s and close
+  setTimeout(() => {
+    closeModal('bookingModal');
+    resetBookingForm();
+    if (isAdminSession()) refreshAdminDashboard();
+  }, 4000);
+}
+
+function resetBookingForm() {
+  ['bName','bPhone','bNotes'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('bService').value = '';
+  document.getElementById('bDate').value = '';
+  document.getElementById('bTerms').checked = false;
+  document.getElementById('confirmBookingBtn').disabled = true;
+  document.getElementById('bFileLabel').textContent = 'Tap to upload design reference or fabric photo';
+  document.getElementById('bookingForm').style.display = 'block';
+  document.getElementById('bookingSuccess').classList.remove('show');
+  ['bName','bPhone','bService','bDate'].forEach(id => {
+    document.getElementById(id).classList.remove('error');
+  });
+  ['bNameErr','bPhoneErr','bServiceErr','bDateErr'].forEach(id => {
+    document.getElementById(id).classList.remove('show');
+  });
+}
+
+/* ─────────────────────────────────────────
+   SERVICES DATA — fixed category mapping
+   Men: shirt, pant ONLY
+   Women: blouse, saree, wedding dress
+   Kids: kids wear
+   Alteration: separate
+───────────────────────────────────────── */
+const svcData = [
+  { en:{ name:'Shirt Stitching', desc:'Formal, casual, and designer shirts tailored to your exact measurements.', price:'Starting ₹250', tag:'Men' }, ta:{ name:'சட்டை தைப்பு', desc:'உங்கள் சரியான அளவுகளுக்கு சட்டைகள்.', price:'₹250-ல் இருந்து', tag:'ஆண்கள்' }, icon:'👔', cat:'men' },
+  { en:{ name:'Pant Stitching', desc:'Perfect-fit formal and casual pants with your preferred cut and finish.', price:'Starting ₹300', tag:'Men' }, ta:{ name:'பாண்ட் தைப்பு', desc:'சரியான அளவு பாண்ட்.', price:'₹300-ல் இருந்து', tag:'ஆண்கள்' }, icon:'👖', cat:'men' },
+  { en:{ name:'Men\'s Tailoring', desc:'Complete men\'s outfit stitching — shirts, pants, kurtas, and formal wear.', price:'Starting ₹450', tag:'Men' }, ta:{ name:'ஆண்கள் தையல்', desc:'சட்டை, பாண்ட், குர்தா மற்றும் ஃபார்மல் ஆடைகள்.', price:'₹450-ல் இருந்து', tag:'ஆண்கள்' }, icon:'🧥', cat:'men' },
+  { en:{ name:'Blouse Stitching', desc:'Designer and traditional blouses crafted to complement your saree beautifully.', price:'Starting ₹350', tag:'Women' }, ta:{ name:'ரவிக்கை தைப்பு', desc:'உங்கள் சேலையை நிரப்பும் டிசைனர் ரவிக்கைகள்.', price:'₹350-ல் இருந்து', tag:'பெண்கள்' }, icon:'👘', cat:'women' },
+  { en:{ name:'Saree Stitching', desc:'Elegant saree stitching for all occasions — traditional to modern styles.', price:'Price on design', tag:'Women' }, ta:{ name:'சேலை தைப்பு', desc:'அனைத்து சந்தர்ப்பங்களுக்கும் நேர்த்தியான சேலை தைப்பு.', price:'வடிவத்தின் படி விலை', tag:'பெண்கள்' }, icon:'🥻', cat:'women' },
+  { en:{ name:'Women\'s Tailoring', desc:'Full women\'s outfit stitching — churidar, salwar, frocks, and designer wear.', price:'Starting ₹400', tag:'Women' }, ta:{ name:'பெண்கள் தையல்', desc:'சுரிதார், சல்வார், ஃப்ராக் மற்றும் டிசைனர் ஆடைகள்.', price:'₹400-ல் இருந்து', tag:'பெண்கள்' }, icon:'👗', cat:'women' },
+  { en:{ name:'Kids Dress Stitching', desc:'Adorable, comfortable outfits for little ones — frocks, shirts, pants, and uniforms.', price:'Starting ₹200', tag:'Kids' }, ta:{ name:'குழந்தை ஆடை தைப்பு', desc:'ஃப்ராக்குகள், சட்டைகள், பாண்ட் மற்றும் சீருடைகள்.', price:'₹200-ல் இருந்து', tag:'குழந்தைகள்' }, icon:'👧', cat:'kids' },
+  { en:{ name:'Kids Tailoring', desc:'School uniforms, party wear, ethnic outfits — stitched to fit perfectly for every child.', price:'Starting ₹180', tag:'Kids' }, ta:{ name:'குழந்தைகள் தையல்', desc:'பள்ளி சீருடை, பார்ட்டி ஆடை, தேசிய ஆடை.', price:'₹180-ல் இருந்து', tag:'குழந்தைகள்' }, icon:'🧒', cat:'kids' },
+  { en:{ name:'Wedding Dress Stitching', desc:'Your dream wedding look, crafted with premium fabric and intricate embroidery detailing.', price:'Price on design', tag:'Wedding' }, ta:{ name:'திருமண ஆடை தைப்பு', desc:'சிறந்த துணி மற்றும் விரிவான வடிவமைப்பில் திருமண தோற்றம்.', price:'வடிவத்தின் படி விலை', tag:'திருமணம்' }, icon:'💍', cat:'women,men,wedding' },
+  { en:{ name:'Alteration', desc:'Quick and precise alterations — fitting adjustments, repairs, hemming, and resizing.', price:'Starting ₹80', tag:'Alteration' }, ta:{ name:'திருத்தங்கள்', desc:'விரைவான மற்றும் துல்லியமான திருத்தங்கள்.', price:'₹80-ல் இருந்து', tag:'திருத்தம்' }, icon:'🪡', cat:'alteration,men,women,kids' },
+  { en:{ name:'Urgent Stitching', desc:'Need it fast? Express stitching delivered in 1–3 days with the same quality finish.', price:'Starting ₹400', tag:'Urgent' }, ta:{ name:'அவசர தைப்பு', desc:'1-3 நாட்களில் எக்ஸ்பிரஸ் தைப்பு.', price:'₹400-ல் இருந்து', tag:'அவசரம்' }, icon:'⚡', cat:'urgent' },
+  { en:{ name:'Bulk Orders', desc:'Schools, organizations, corporate events — consistent quality for large bulk orders.', price:'Contact for pricing', tag:'Bulk' }, ta:{ name:'மொத்த ஆர்டர்கள்', desc:'பள்ளிகள், நிறுவனங்கள் — சீரான தரத்துடன் மொத்த ஆர்டர்கள்.', price:'விலைக்கு தொடர்பு கொள்ளுங்கள்', tag:'மொத்தம்' }, icon:'📦', cat:'bulk' },
+  { en:{ name:'Uniform Stitching', desc:'School and workplace uniforms — durable, precise, and delivered on schedule.', price:'Starting ₹180', tag:'Uniform' }, ta:{ name:'சீருடை தைப்பு', desc:'நீடித்த, துல்லியமான பள்ளி மற்றும் வேலை சீருடைகள்.', price:'₹180-ல் இருந்து', tag:'சீருடை' }, icon:'🏫', cat:'bulk,kids' },
+];
+
+let currentFilter = 'all';
+function filterSvc(filter, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderServices(filter);
+  // Retranslate tab buttons
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    const txt = b.getAttribute(`data-${currentLang}`);
+    if (txt) b.textContent = txt;
+    if (btn === b) b.classList.add('active');
+  });
+}
+
+function renderServices(filter = 'all') {
+  currentFilter = filter;
+  const grid = document.getElementById('svcGrid');
+  if (!grid) return;
+
+  // Get base services from localStorage (admin-added) or use defaults
+  const customServices = JSON.parse(localStorage.getItem('ft_custom_services') || '[]');
+  const allServices = [...svcData, ...customServices.map(s => ({
+    en:{ name:s.name, desc:'Available at Friend\'s Tailor', price:s.price||'Contact for pricing', tag:s.name },
+    ta:{ name:s.nameTa||s.name, desc:'நண்பன் தையலில் கிடைக்கும்', price:s.price||'விலைக்கு தொடர்பு கொள்ளுங்கள்', tag:s.nameTa||s.name },
+    icon:'✂️', cat: s.cat || 'men'
+  }))];
+
+  const filtered = filter === 'all' ? allServices : allServices.filter(s => s.cat.includes(filter));
+  const lang = currentLang;
+  grid.innerHTML = filtered.length ? filtered.map(s => `
+    <div class="service-card fi">
+      <span class="svc-tag">${s[lang].tag}</span>
+      <div class="svc-icon">${s.icon}</div>
+      <div class="svc-name">${s[lang].name}</div>
+      <div class="svc-desc">${s[lang].desc}</div>
+      <div class="svc-price">${s[lang].price}</div>
+    </div>`).join('') :
+    `<div style="grid-column:1/-1;text-align:center;font-family:Poppins,sans-serif;font-size:0.9rem;color:var(--text-muted);padding:40px">No services found in this category.</div>`;
+  grid.querySelectorAll('.fi').forEach(el => observer.observe(el));
+}
+
+/* ─────────────────────────────────────────
+   OFFERS — stored in localStorage
+───────────────────────────────────────── */
+const defaultOffers = [
+  { id:'o1', emoji:'💍', title:'Wedding Season Special', sub:'Bridal & family matching outfits', chip:'20% OFF', validity:'Valid till April 30' },
+  { id:'o2', emoji:'🎊', title:'Festival Stitching Offer', sub:'Eid, Diwali & all celebrations', chip:'15% OFF', validity:'Festival seasons only' },
+  { id:'o3', emoji:'🏫', title:'School Uniform Offer', sub:'10+ uniforms get special pricing', chip:'BULK DEAL', validity:'Back-to-school season' },
+  { id:'o4', emoji:'🎁', title:'First Order Offer', sub:'Free minor alteration on first order', chip:'FREE ALTER.', validity:'New customers only' },
+];
+
+function getOffers() {
+  const saved = localStorage.getItem('ft_offers');
+  return saved ? JSON.parse(saved) : defaultOffers;
+}
+function saveOffers(offers) { localStorage.setItem('ft_offers', JSON.stringify(offers)); }
+
+function renderOffers() {
+  const grid = document.getElementById('offersGrid');
+  if (!grid) return;
+  const offers = getOffers();
+  grid.innerHTML = offers.length ? offers.map(o => `
+    <div class="offer-card fi">
+      <div class="offer-top">
+        <span class="offer-emoji">${o.emoji || '🎁'}</span>
+        <div class="offer-chip">${o.chip}</div>
+        <div class="offer-title">${o.title}</div>
+        <div class="offer-sub">${o.sub}</div>
+      </div>
+      <div class="offer-bottom">
+        <div class="offer-valid">${o.validity}</div>
+        <button class="btn btn-gold btn-sm" onclick="openModal('booking')">Book Now</button>
+      </div>
+    </div>`).join('') :
+    `<div style="grid-column:1/-1;text-align:center;font-family:Poppins,sans-serif;font-size:0.9rem;color:var(--text-muted);padding:40px">No offers currently available. Check back soon!</div>`;
+  grid.querySelectorAll('.fi').forEach(el => observer.observe(el));
+}
+
+/* ─────────────────────────────────────────
+   GALLERY — stored in localStorage
+───────────────────────────────────────── */
+const defaultGallery = [
+  { id:'g1', label:'Wedding Collection', color:'#1B2B45', emoji:'💍', large:true },
+  { id:'g2', label:"Men's Shirts", color:'#243756', emoji:'👔', large:false },
+  { id:'g3', label:'Saree & Blouse', color:'#2A1A4A', emoji:'🥻', large:false },
+  { id:'g4', label:'School Uniforms', color:'#1A3A1A', emoji:'🏫', large:false },
+  { id:'g5', label:'Kids Collection', color:'#3A1010', emoji:'👧', large:false },
+];
+
+function getGallery() {
+  const saved = localStorage.getItem('ft_gallery');
+  return saved ? JSON.parse(saved) : defaultGallery;
+}
+function saveGallery(g) { localStorage.setItem('ft_gallery', JSON.stringify(g)); }
+
+function renderGallery() {
+  const grid = document.getElementById('galleryGrid');
+  if (!grid) return;
+  const items = getGallery();
+  grid.innerHTML = items.map(item => `
+    <div class="g-item ${item.large ? 'large' : ''} fi">
+      <div class="g-canvas" style="background:linear-gradient(135deg,${item.color},${item.color}aa)">
+        <span style="font-size:${item.large ? '4rem' : '2.5rem'};opacity:0.6">${item.emoji || '✂️'}</span>
+        <div class="g-overlay"><span class="g-label">${item.label}</span></div>
+      </div>
+    </div>`).join('');
+  grid.querySelectorAll('.fi').forEach(el => observer.observe(el));
+}
+
+/* ─────────────────────────────────────────
+   FAQ DATA
+───────────────────────────────────────── */
+const faqData = [
+  { en:{q:'Do I need to come in person to take measurements?',a:'You can visit our shop for measurements, or enter your measurements online using our guide to measure accurately at home.'}, ta:{q:'அளவுகள் எடுக்க நேரில் வர வேண்டுமா?',a:'அளவுகளுக்கு கடையை பார்வையிடலாம், அல்லது வீட்டில் துல்லியமாக அளவிட ஆன்லைனில் உள்ளிடலாம்.'} },
+  { en:{q:'What is the typical delivery time?',a:'Normal stitching takes 5–7 days. Urgent orders are completed in 1–3 days with an express charge. Wedding and bulk orders discussed separately.'}, ta:{q:'வழக்கமான டெலிவரி நேரம் என்ன?',a:'சாதாரண தைப்பு 5-7 நாட்கள். அவசர ஆர்டர்கள் 1-3 நாட்களில் முடிக்கப்படும்.'} },
+  { en:{q:'Do you offer home delivery in Ambur?',a:'Yes! We deliver within Ambur. You can also pick up your order directly from our shop on Somalapuram Road during business hours.'}, ta:{q:'அம்பூரில் வீடு டெலிவரி வழங்குகிறீர்களா?',a:'ஆம்! நாங்கள் அம்பூரில் டெலிவரி வழங்குகிறோம்.'} },
+  { en:{q:'Can I upload my own design or reference image?',a:'Absolutely. Upload reference images, fabric photos, or design sketches when booking online, or share them at the shop.'}, ta:{q:'என் சொந்த டிசைன் படத்தை பதிவேற்றலாமா?',a:'நிச்சயமாக. முன்பதிவு செய்யும்போது குறிப்பு படங்களை பதிவேற்றலாம்.'} },
+  { en:{q:'Do you accept bulk or institutional orders?',a:'Yes, we welcome bulk orders for schools, organizations, and events. Contact us directly for bulk pricing and timelines.'}, ta:{q:'மொத்த ஆர்டர்களை ஏற்கிறீர்களா?',a:'ஆம், பள்ளிகள், நிறுவனங்களுக்கான மொத்த ஆர்டர்களை வரவேற்கிறோம்.'} },
+  { en:{q:"What if my garment doesn't fit after stitching?",a:"We stand by our work. Bring the garment back and we will alter it at no additional cost."}, ta:{q:'தைத்த பிறகு உடை பொருந்தவில்லை என்றால்?',a:'உடையை திரும்பக் கொண்டு வாருங்கள், கூடுதல் கட்டணம் இல்லாமல் திருத்துவோம்.'} },
+];
+
+function renderFAQ() {
+  const grid = document.getElementById('faqGrid');
+  if (!grid) return;
+  const lang = currentLang;
+  grid.innerHTML = faqData.map(f => `
+    <div class="faq-item fi" onclick="toggleFAQ(this)">
+      <div class="faq-q"><div class="faq-question">${f[lang].q}</div><div class="faq-tog">+</div></div>
+      <div class="faq-answer">${f[lang].a}</div>
+    </div>`).join('');
+  grid.querySelectorAll('.fi').forEach(el => observer.observe(el));
+}
+function toggleFAQ(el) {
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) el.classList.add('open');
+}
+
+/* ─────────────────────────────────────────
+   ADMIN PANEL
+───────────────────────────────────────── */
+function showAdminPanel() {
+  document.getElementById('adminPanel').classList.add('visible');
+  refreshAdminDashboard();
+  observeFI();
+}
+function hideAdminPanel() {
+  document.getElementById('adminPanel').classList.remove('visible');
+}
+
+function setAdminDate() {
+  const el = document.getElementById('adminDate');
+  if (el) el.textContent = new Date().toDateString();
+}
+
+function showAdminTab(tab, btn) {
+  document.querySelectorAll('.d-nav').forEach(n => n.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+  const panel = document.getElementById(`adminTab-${tab}`);
+  if (panel) panel.classList.add('active');
+  if (tab === 'orders') renderAdminAllOrders();
+  if (tab === 'services') renderAdminServices();
+  if (tab === 'offers') renderAdminOffers();
+  if (tab === 'gallery') renderAdminGallery();
+}
+
+function refreshAdminDashboard() {
+  const bookings = JSON.parse(localStorage.getItem('ft_bookings') || '[]');
+  const pending = bookings.filter(b => b.status === 'Pending').length;
+  const urgent = bookings.filter(b => b.orderType === 'Urgent Stitching').length;
+  const done = bookings.filter(b => b.status === 'Completed').length;
+
+  const statsEl = document.getElementById('adminStats');
+  if (statsEl) statsEl.innerHTML = `
+    <div class="d-stat"><div class="d-val">${bookings.length}</div><div class="d-lbl">Total Orders</div></div>
+    <div class="d-stat"><div class="d-val" style="color:#ffc107">${pending}</div><div class="d-lbl">Pending</div></div>
+    <div class="d-stat"><div class="d-val" style="color:#f44336">${urgent}</div><div class="d-lbl">Urgent</div></div>
+    <div class="d-stat"><div class="d-val" style="color:#4caf50">${done}</div><div class="d-lbl">Completed</div></div>`;
+
+  // Recent orders (last 5)
+  const recentEl = document.getElementById('adminOrderRows');
+  if (recentEl) {
+    const recent = [...bookings].reverse().slice(0, 5);
+    recentEl.innerHTML = recent.length ?
+      recent.map(b => orderRowHTML(b)).join('') :
+      `<div style="padding:16px;font-family:Poppins,sans-serif;font-size:0.8rem;color:rgba(255,255,255,0.4);text-align:center">No bookings yet.</div>`;
+  }
+}
+
+function renderAdminAllOrders() {
+  const el = document.getElementById('adminAllOrders');
+  if (!el) return;
+  const bookings = JSON.parse(localStorage.getItem('ft_bookings') || '[]');
+  el.innerHTML = bookings.length ?
+    [...bookings].reverse().map(b => orderRowHTML(b)).join('') :
+    `<div style="padding:16px;font-family:Poppins,sans-serif;font-size:0.8rem;color:rgba(255,255,255,0.4);text-align:center">No bookings yet.</div>`;
+}
+
+function orderRowHTML(b) {
+  const badgeClass = b.status === 'Pending' ? 's-pend' : b.status === 'Completed' ? 's-done' : b.orderType === 'Urgent Stitching' ? 's-urg' : 's-conf';
+  const dateStr = b.date ? new Date(b.date).toLocaleDateString('en-IN',{day:'2-digit',month:'short'}) : '-';
+  return `<div class="d-trow">
+    <span class="oid">#${b.id}</span>
+    <span>${b.name}</span>
+    <span>${b.service}</span>
+    <span>${dateStr}</span>
+    <span><span class="sbadge ${badgeClass}">${b.status || 'Pending'}</span></span>
+  </div>`;
+}
+
+/* Admin: Services */
+function addCustomService() {
+  const name = document.getElementById('newSvcName').value.trim();
+  const nameTa = document.getElementById('newSvcNameTa').value.trim();
+  const price = document.getElementById('newSvcPrice').value.trim();
+  const cat = document.getElementById('newSvcCat').value;
+  if (!name) { showToast('Please enter a service name'); return; }
+
+  const svcs = JSON.parse(localStorage.getItem('ft_custom_services') || '[]');
+  svcs.push({ id:'cs'+Date.now(), name, nameTa, price, cat });
+  localStorage.setItem('ft_custom_services', JSON.stringify(svcs));
+  ['newSvcName','newSvcNameTa','newSvcPrice'].forEach(id => document.getElementById(id).value = '');
+  renderAdminServices();
+  renderServices(currentFilter);
+  showToast('Service added!');
+}
+
+function renderAdminServices() {
+  const el = document.getElementById('customServicesList');
+  if (!el) return;
+  const svcs = JSON.parse(localStorage.getItem('ft_custom_services') || '[]');
+  el.innerHTML = svcs.length ?
+    svcs.map(s => `
+      <div class="admin-list-item">
+        <div>
+          <div class="admin-list-item-info">✂️ ${s.name}${s.nameTa ? ` / ${s.nameTa}` : ''}</div>
+          <div class="admin-list-item-sub">${s.cat} · ${s.price || 'No price set'}</div>
+        </div>
+        <button class="btn-danger" onclick="deleteCustomService('${s.id}')">Delete</button>
+      </div>`) .join('') :
+    '<div style="font-family:Poppins,sans-serif;font-size:0.8rem;color:rgba(255,255,255,0.4);padding:12px">No custom services added yet.</div>';
+}
+
+function deleteCustomService(id) {
+  let svcs = JSON.parse(localStorage.getItem('ft_custom_services') || '[]');
+  svcs = svcs.filter(s => s.id !== id);
+  localStorage.setItem('ft_custom_services', JSON.stringify(svcs));
+  renderAdminServices();
+  renderServices(currentFilter);
+  showToast('Service deleted.');
+}
+
+/* Admin: Offers */
+function addOffer() {
+  const title = document.getElementById('newOfferTitle').value.trim();
+  const sub = document.getElementById('newOfferSub').value.trim();
+  const chip = document.getElementById('newOfferChip').value.trim();
+  const validity = document.getElementById('newOfferValidity').value.trim();
+  const emoji = document.getElementById('newOfferEmoji').value.trim() || '🎁';
+  if (!title) { showToast('Please enter an offer title'); return; }
+
+  const offers = getOffers();
+  offers.push({ id:'of'+Date.now(), emoji, title, sub, chip: chip||'OFFER', validity: validity||'Limited time' });
+  saveOffers(offers);
+  ['newOfferTitle','newOfferSub','newOfferChip','newOfferValidity','newOfferEmoji'].forEach(id => document.getElementById(id).value = '');
+  renderAdminOffers();
+  renderOffers();
+  showToast('Offer added!');
+}
+
+function deleteOffer(id) {
+  const offers = getOffers().filter(o => o.id !== id);
+  saveOffers(offers);
+  renderAdminOffers();
+  renderOffers();
+  showToast('Offer deleted.');
+}
+
+function renderAdminOffers() {
+  const el = document.getElementById('adminOffersList');
+  if (!el) return;
+  const offers = getOffers();
+  el.innerHTML = offers.map(o => `
+    <div class="admin-list-item">
+      <div>
+        <div class="admin-list-item-info">${o.emoji} ${o.title} — ${o.chip}</div>
+        <div class="admin-list-item-sub">${o.sub} · ${o.validity}</div>
+      </div>
+      <button class="btn-danger" onclick="deleteOffer('${o.id}')">Delete</button>
+    </div>`).join('');
+}
+
+/* Admin: Gallery */
+function addGalleryItem() {
+  const label = document.getElementById('newGalleryLabel').value.trim();
+  const color = document.getElementById('newGalleryColor').value;
+  const emoji = document.getElementById('newGalleryEmoji').value.trim() || '✂️';
+  if (!label) { showToast('Please enter a label'); return; }
+
+  const gallery = getGallery();
+  gallery.push({ id:'gi'+Date.now(), label, color, emoji, large:false });
+  saveGallery(gallery);
+  document.getElementById('newGalleryLabel').value = '';
+  document.getElementById('newGalleryEmoji').value = '';
+  renderAdminGallery();
+  renderGallery();
+  showToast('Gallery item added!');
+}
+
+function deleteGalleryItem(id) {
+  const gallery = getGallery().filter(g => g.id !== id);
+  saveGallery(gallery);
+  renderAdminGallery();
+  renderGallery();
+  showToast('Gallery item deleted.');
+}
+
+function renderAdminGallery() {
+  const el = document.getElementById('adminGalleryList');
+  if (!el) return;
+  const gallery = getGallery();
+  el.innerHTML = gallery.map(g => `
+    <div class="admin-list-item">
+      <div>
+        <div class="admin-list-item-info" style="display:flex;align-items:center;gap:8px">
+          <span style="display:inline-block;width:16px;height:16px;background:${g.color};border-radius:4px"></span>
+          ${g.emoji} ${g.label}
+        </div>
+        <div class="admin-list-item-sub">${g.large ? 'Large (featured)' : 'Normal'}</div>
+      </div>
+      <button class="btn-danger" onclick="deleteGalleryItem('${g.id}')">Delete</button>
+    </div>`).join('');
+}
+</script>
+</body>
+</html>
